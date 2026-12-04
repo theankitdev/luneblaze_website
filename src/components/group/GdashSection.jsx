@@ -1,4 +1,33 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function GdashSection() {
+  const clipRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const clip = clipRef.current;
+
+    if (!clip) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    observer.observe(clip);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       style={{
@@ -41,6 +70,7 @@ export default function GdashSection() {
             />
             The AI-powered Group Quality Dashboard
           </span>
+
           <h2
             style={{
               margin: "14px 0 0",
@@ -54,6 +84,7 @@ export default function GdashSection() {
             One dashboard. Every school.{" "}
             <span style={{ color: "#0E8B95" }}>Smarter decisions.</span>
           </h2>
+
           <p
             style={{
               margin: "14px auto 0",
@@ -103,6 +134,7 @@ export default function GdashSection() {
             />
 
             <div
+              ref={clipRef}
               style={{
                 position: "relative",
                 width: "100%",
@@ -114,19 +146,21 @@ export default function GdashSection() {
                 boxShadow: "0 34px 70px -46px rgba(15,60,66,.55)",
               }}
             >
-              <iframe
-                src="/film/clip.html?s=Groups&d=14.4"
-                title="Group quality dashboard"
-                loading="lazy"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  border: 0,
-                  display: "block",
-                }}
-              />
+              {startClip && (
+                <iframe
+                  src="/film/clip.html?s=Groups&d=14.4"
+                  title="Group quality dashboard"
+                  loading="eager"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    border: 0,
+                    display: "block",
+                  }}
+                />
+              )}
             </div>
           </div>
         </div>

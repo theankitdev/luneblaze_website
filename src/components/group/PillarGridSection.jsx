@@ -1,4 +1,33 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function GroupEcosystemSection() {
+  const clipRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const clip = clipRef.current;
+
+    if (!clip) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    observer.observe(clip);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="group-ecosystem"
@@ -27,6 +56,7 @@ export default function GroupEcosystemSection() {
             animation: "lbGridPan 44s linear infinite reverse",
           }}
         />
+
         <div
           style={{
             position: "absolute",
@@ -45,6 +75,7 @@ export default function GroupEcosystemSection() {
               border: "1px solid rgba(91,91,214,.16)",
             }}
           />
+
           <div
             style={{
               position: "absolute",
@@ -93,6 +124,7 @@ export default function GroupEcosystemSection() {
             />
             Monitor every school. Measure every standard.
           </span>
+
           <h2
             style={{
               margin: "14px 0 0",
@@ -108,6 +140,7 @@ export default function GroupEcosystemSection() {
               working across your group.
             </span>
           </h2>
+
           <p
             style={{
               margin: "16px auto 0",
@@ -124,6 +157,7 @@ export default function GroupEcosystemSection() {
 
         {/* film clip */}
         <div
+          ref={clipRef}
           style={{
             marginTop: "clamp(24px, 3.4vw, 40px)",
             position: "relative",
@@ -136,19 +170,21 @@ export default function GroupEcosystemSection() {
             boxShadow: "0 24px 50px -34px rgba(21,42,46,.45)",
           }}
         >
-          <iframe
-            src="/film/clip.html?s=Pillars&d=15.6"
-            title="The quality ecosystem working across your group"
-            loading="lazy"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              border: 0,
-              display: "block",
-            }}
-          />
+          {startClip && (
+            <iframe
+              src="/film/clip.html?s=Pillars&d=15.6"
+              title="The quality ecosystem working across your group"
+              loading="eager"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                border: 0,
+                display: "block",
+              }}
+            />
+          )}
         </div>
       </div>
     </section>

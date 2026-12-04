@@ -118,13 +118,13 @@ export default function HeroSection() {
               href="/book-a-demo"
               className="inline-flex items-center gap-[10px] whitespace-nowrap rounded-[10px] bg-[#17AEB9] px-[26px] py-4 text-[16px] font-bold text-white shadow-[0_10px_24px_-14px_rgba(23,174,185,.9)] transition-colors hover:bg-[#0E8B95]"
             >
-              Explore Our Quality Ecosystem <span>↗</span>
+              Book a Demo <span>↗</span>
             </Link>
             <Link
               href="#ecosystem"
               className="inline-flex items-center whitespace-nowrap rounded-[10px] border border-[#C9D9DC] bg-white px-[26px] py-4 text-[16px] font-bold text-[#152A2E] transition-colors hover:border-[#17AEB9]"
             >
-              Explore the Ecosystem
+              Explore Our Quality Ecosystem
             </Link>
           </div>
 

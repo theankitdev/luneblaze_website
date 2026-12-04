@@ -1,4 +1,8 @@
+
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 const pathways = [
   {
@@ -31,8 +35,34 @@ const pathways = [
 ];
 
 export default function PathwaysSection() {
+  const sectionRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="relative overflow-hidden"
       style={{
         padding: "clamp(32px, 3.6vw, 52px) clamp(16px, 3vw, 32px)",
@@ -54,6 +84,7 @@ export default function PathwaysSection() {
             animation: "lbGridPan 42s linear infinite",
           }}
         />
+
         <div
           className="absolute"
           style={{
@@ -68,6 +99,7 @@ export default function PathwaysSection() {
             className="absolute inset-0 rounded-full"
             style={{ border: "1px solid rgba(23,174,185,.14)" }}
           />
+
           <div
             className="absolute rounded-full"
             style={{
@@ -78,7 +110,7 @@ export default function PathwaysSection() {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-[1280px]">
+      <div className="relative mx-auto max-w-[1280px] pb-10">
         {/* heading */}
         <div className="text-center">
           <div>
@@ -93,6 +125,7 @@ export default function PathwaysSection() {
               Choose your pathway
             </span>
           </div>
+
           <h2
             className="mt-3 font-extrabold leading-[1.1] tracking-[-.03em] text-[#152A2E]"
             style={{
@@ -101,7 +134,9 @@ export default function PathwaysSection() {
             }}
           >
             One quality ecosystem.{" "}
-            <span className="text-[#17AEB9]">Built for your institution.</span>
+            <span className="text-[#17AEB9]">
+              Built for your institution.
+            </span>
           </h2>
         </div>
 
@@ -120,7 +155,7 @@ export default function PathwaysSection() {
               className="relative flex flex-col border-b border-r border-[#D6E3E5] text-[#152A2E] transition-colors duration-250 hover:bg-[#F4FAFA] hover:text-[#152A2E]"
               style={{ padding: "clamp(26px, 3vw, 38px)" }}
             >
-              {/* image box — exact match to original markup */}
+              {/* image box */}
               <div
                 style={{
                   height: "190px",
@@ -183,6 +218,42 @@ export default function PathwaysSection() {
               </span>
             </Link>
           ))}
+        </div>
+      </div>
+
+      {/* video clip — One ecosystem, three pillars */}
+      <div
+        className="mx-auto w-full"
+        style={{
+          marginTop: "clamp(24px, 3vw, 36px)",
+          maxWidth: "1100px",
+        }}
+      >
+        <div
+          className="relative w-full overflow-hidden"
+          style={{
+            aspectRatio: "16 / 9",
+            border: "1px solid #C9D9DC",
+            borderRadius: "12px",
+            background: "#FAF6EE",
+            boxShadow: "0 24px 50px -34px rgba(21,42,46,.45)",
+          }}
+        >
+          {startClip && (
+            <iframe
+              src="/film/clip.html?s=Turn&d=12&hold=3"
+              title="Building the quality muscle inside every institution"
+              loading="eager"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                border: 0,
+                display: "block",
+              }}
+            />
+          )}
         </div>
       </div>
     </section>

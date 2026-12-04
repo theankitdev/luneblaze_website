@@ -1,4 +1,33 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function GroupIntroSection() {
+  const clipRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const clip = clipRef.current;
+
+    if (!clip) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    observer.observe(clip);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="group-intro"
@@ -26,6 +55,7 @@ export default function GroupIntroSection() {
             animation: "lbGridPan 42s linear infinite",
           }}
         />
+
         <div
           style={{
             position: "absolute",
@@ -92,6 +122,7 @@ export default function GroupIntroSection() {
             />
             Running a group of schools
           </span>
+
           <h2
             style={{
               margin: "14px 0 0",
@@ -103,8 +134,11 @@ export default function GroupIntroSection() {
             }}
           >
             Many schools.{" "}
-            <span style={{ color: "#17AEB9" }}>One connected system.</span>
+            <span style={{ color: "#17AEB9" }}>
+              One connected system.
+            </span>
           </h2>
+
           <p
             style={{
               margin: "16px auto 0",
@@ -122,6 +156,7 @@ export default function GroupIntroSection() {
 
         {/* film clip */}
         <div
+          ref={clipRef}
           style={{
             marginTop: "clamp(24px, 3.4vw, 40px)",
             position: "relative",
@@ -134,22 +169,24 @@ export default function GroupIntroSection() {
             boxShadow: "0 24px 50px -34px rgba(21,42,46,.45)",
           }}
         >
-          <iframe
-            src="/film/clip.html?s=GroupIntro&d=15.2&hold=2.5"
-            title="Running a group of schools"
-            loading="lazy"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              border: 0,
-              display: "block",
-            }}
-          />
+          {startClip && (
+            <iframe
+              src="/film/clip.html?s=GroupIntro&d=15.2&hold=2.5"
+              title="Running a group of schools"
+              loading="eager"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                border: 0,
+                display: "block",
+              }}
+            />
+          )}
         </div>
 
-        {/* divider — inside the container, not full-bleed */}
+        {/* divider */}
         <hr
           style={{
             margin: "clamp(32px,4vw,48px) 0 0",

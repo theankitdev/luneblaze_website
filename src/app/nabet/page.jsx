@@ -281,7 +281,7 @@ export default async function Page() {
         heading="Monitoring Quality of Group"
         headingHighlight="Across Groups of Schools"
         description="Luneblaze enables school groups and franchise networks to monitor quality across every campus, compare performance and coordinate improvement from one dashboard."
-        image="/assets/group-schools.png"
+        image="/assets/sol-sqaaf.svg"
         ctaLabel="Explore School Groups ↗"
         ctaHref="/group-of-institutions.html"
         tone="white"

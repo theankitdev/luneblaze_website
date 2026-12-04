@@ -1,6 +1,37 @@
+
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function ReadinessSection() {
+  const sectionRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="relative overflow-hidden"
       style={{
         padding: "clamp(32px, 3.6vw, 52px) clamp(16px, 3vw, 32px)",
@@ -22,6 +53,7 @@ export default function ReadinessSection() {
             animation: "lbGridPan 38s linear infinite",
           }}
         />
+
         <div
           className="absolute"
           style={{
@@ -40,6 +72,7 @@ export default function ReadinessSection() {
               className="absolute inset-0 rounded-full"
               style={{ border: "1px solid rgba(23,174,185,.14)" }}
             />
+
             <div
               className="absolute rounded-full"
               style={{
@@ -66,6 +99,7 @@ export default function ReadinessSection() {
               Readiness Score™
             </span>
           </div>
+
           <h2
             className="mx-auto mt-3 font-extrabold leading-[1.1] tracking-[-.03em] text-[#152A2E]"
             style={{
@@ -75,8 +109,11 @@ export default function ReadinessSection() {
             }}
           >
             Know where you stand.{" "}
-            <span className="text-[#0E8B95]">Know where to focus.</span>
+            <span className="text-[#0E8B95]">
+              Know where to focus.
+            </span>
           </h2>
+
           <p
             className="mx-auto"
             style={{
@@ -105,12 +142,21 @@ export default function ReadinessSection() {
               boxShadow: "0 24px 50px -34px rgba(21,42,46,.45)",
             }}
           >
-            <iframe
-              src="/film/clip.html?s=Readiness&d=7.4&hold=3"
-              title="Readiness Score meter"
-              loading="lazy"
-              className="absolute inset-0 block h-full w-full border-0"
-            />
+            {startClip && (
+              <iframe
+                src="/film/clip.html?s=Readiness&d=7.4&hold=3"
+                title="Readiness Score meter"
+                loading="eager"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  border: 0,
+                  display: "block",
+                }}
+              />
+            )}
           </div>
         </div>
 

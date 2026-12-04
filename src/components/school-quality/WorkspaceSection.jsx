@@ -1,4 +1,33 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function WorkspaceSection() {
+  const clipRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const clip = clipRef.current;
+
+    if (!clip) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    observer.observe(clip);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       style={{
@@ -26,6 +55,7 @@ export default function WorkspaceSection() {
             animation: "lbGridPan 42s linear infinite",
           }}
         />
+
         <div
           style={{
             position: "absolute",
@@ -92,6 +122,7 @@ export default function WorkspaceSection() {
             />
             Inside the platform
           </span>
+
           <h2
             style={{
               margin: "14px 0 0",
@@ -109,6 +140,7 @@ export default function WorkspaceSection() {
 
         {/* film clip */}
         <div
+          ref={clipRef}
           style={{
             marginTop: "clamp(24px, 3.4vw, 40px)",
             position: "relative",
@@ -121,19 +153,21 @@ export default function WorkspaceSection() {
             boxShadow: "0 24px 50px -34px rgba(21,42,46,.45)",
           }}
         >
-          <iframe
-            src="/film/clip.html?s=School&d=26"
-            title="Luneblaze school portal walkthrough"
-            loading="lazy"
-            style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
-              border: 0,
-              display: "block",
-            }}
-          />
+          {startClip && (
+            <iframe
+              src="/film/clip.html?s=School&d=26"
+              title="Luneblaze school portal walkthrough"
+              loading="eager"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                border: 0,
+                display: "block",
+              }}
+            />
+          )}
         </div>
       </div>
     </section>

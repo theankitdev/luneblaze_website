@@ -16,6 +16,57 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import FinalCTA from "@/components/shared/FinalCTA";
 import logoService from "@/services/logoService";
 
+export const metadata = {
+  title: "SQAAF | Luneblaze",
+  description:
+    "Luneblaze helps CBSE schools implement SQAAF with AI-powered accreditation tools, 1500+ ready-to-use documents, automated audits, evidence management and expert guidance.",
+  keywords: [
+    "SQAAF",
+    "SQAAF Implementation Partner",
+    "CBSE SQAAF Accreditation",
+    "SQAAF Consultancy",
+    "SQAAF Documentation",
+    "SQAAF Audit",
+    "SQAAF Compliance",
+    "School Quality Assessment",
+    "CBSE School Accreditation",
+    "AI-Powered School Accreditation",
+    "School Quality Management",
+    "Luneblaze",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "https://www.luneblaze.com/sqaaf",
+  },
+  openGraph: {
+    title: "SQAAF | Luneblaze",
+    description:
+      "Simplify CBSE SQAAF implementation with Luneblaze. Access AI-powered accreditation tools, 1500+ ready-to-use documents, automated audits and expert guidance.",
+    url: "https://www.luneblaze.com/sqaaf",
+    siteName: "Luneblaze",
+    images: [
+      {
+        url: "https://www.luneblaze.com/images/acchome.webp",
+        width: 1200,
+        height: 630,
+        alt: "SQAAF | Luneblaze",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SQAAF | Luneblaze",
+    description:
+      "Simplify CBSE SQAAF implementation with AI-powered tools, automated audits, documentation and expert support.",
+    images: ["https://www.luneblaze.com/images/acchome.webp"],
+  },
+};
+
 export default async function Page() {
   let schoolLogos = [];
 
@@ -229,9 +280,9 @@ export default async function Page() {
         headingHighlight="Solution"
         description="One structured system for every quality requirement. Luneblaze brings technology, expert guidance and institutional processes together so schools implement SQAAF systematically — and keep improving."
         note="Measure quality. Strengthen systems. Improve continuously."
-        image="/assets/lb-SQAAF.webp"
+        image="/assets/sol-sqaaf.svg"
         ctaLabel="Book a Demo ↗"
-        ctaHref="/book-a-demo.html"
+        ctaHref="/book-a-demo"
         decorative
         tone="light"
         items={[
@@ -335,7 +386,7 @@ export default async function Page() {
             desc: "Accreditation readiness for schools, with criteria-mapped documentation and audit trails.",
             logo: "/assets/fw-nabet.png",
             cta: "Visit NABET ↗",
-            href: "/nabet.html",
+            href: "/nabet",
           },
         ]}
       />
@@ -345,9 +396,9 @@ export default async function Page() {
         heading="Monitoring Quality of Group"
         headingHighlight="Across Groups of Schools"
         description="Luneblaze enables school groups and franchise networks to monitor quality across every campus, compare performance and coordinate improvement from one dashboard."
-        image="/assets/group-schools.png"
+        image="/assets/sol-sqaaf.svg"
         ctaLabel="Explore School Groups ↗"
-        ctaHref="/group-of-institutions.html"
+        ctaHref="/group-of-institutions"
         tone="white"
         decorative
         items={[

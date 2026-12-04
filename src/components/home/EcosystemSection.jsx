@@ -1,6 +1,37 @@
+
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export default function EcosystemSection() {
+  const sectionRef = useRef(null);
+  const [startClip, setStartClip] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStartClip(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="ecosystem"
       className="relative overflow-hidden"
       style={{
@@ -25,6 +56,7 @@ export default function EcosystemSection() {
             animation: "lbGridPan 38s linear infinite",
           }}
         />
+
         <div
           className="absolute"
           style={{
@@ -43,6 +75,7 @@ export default function EcosystemSection() {
               className="absolute inset-0 rounded-full"
               style={{ border: "1px solid rgba(23,174,185,.14)" }}
             />
+
             <div
               className="absolute rounded-full"
               style={{
@@ -69,6 +102,7 @@ export default function EcosystemSection() {
               The Luneblaze quality ecosystem
             </span>
           </div>
+
           <h2
             className="mt-3 font-extrabold leading-[1.1] tracking-[-.03em] text-[#152A2E]"
             style={{
@@ -77,8 +111,11 @@ export default function EcosystemSection() {
             }}
           >
             Quality needs a system.{" "}
-            <span className="text-[#17AEB9]">Excellence grows from it.</span>
+            <span className="text-[#17AEB9]">
+              Excellence grows from it.
+            </span>
           </h2>
+
           <p
             className="mx-auto"
             style={{
@@ -94,28 +131,34 @@ export default function EcosystemSection() {
           </p>
         </div>
 
-        {/* video clip — "One ecosystem, three pillars" */}
+        {/* video clip — One ecosystem, three pillars */}
         <div style={{ marginTop: "clamp(24px, 3vw, 36px)" }}>
           <div
-            className="relative w-full overflow-hidden"
+            className="relative w-full overflow-hidden mx-auto"
             style={{
               aspectRatio: "16 / 9",
               border: "1px solid #C9D9DC",
               borderRadius: "12px",
               background: "#FAF6EE",
               boxShadow: "0 24px 50px -34px rgba(21,42,46,.45)",
+              maxWidth: "1100px",
             }}
           >
-            <video
-              className="absolute inset-0 h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            >
-              <source src="/film/Luneblaze-Pillars-Loop.mp4" type="video/mp4" />
-            </video>
+            {startClip && (
+              <iframe
+                src="/film/clip.html?s=Pillars&d=15.6&hold=3"
+                title="One ecosystem, three pillars"
+                loading="eager"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  border: 0,
+                  display: "block",
+                }}
+              />
+            )}
           </div>
         </div>
       </div>

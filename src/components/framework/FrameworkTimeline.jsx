@@ -48,13 +48,70 @@ export default function FrameworkTimeline({
             width: max-content !important;
           }
         }
-        .lf-tl-card:hover {
-          transform: translateY(-4px) !important;
-          box-shadow: 0 26px 44px -26px rgba(15,60,66,.55) !important;
-        }
-        .lf-tl-card-down:hover {
-          transform: translateY(4px) !important;
-          box-shadow: 0 26px 44px -26px rgba(15,60,66,.55) !important;
+
+        /* ─── Small screens: vertical stepper (mirrors HTML .lf-tl mobile rules) ─── */
+        @media (max-width: 760px) {
+          .lf-rail {
+            overflow: visible !important;
+            padding: 4px 0 0 !important;
+          }
+          .lf-tl {
+            grid-auto-flow: row !important;
+            grid-auto-columns: auto !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            width: 100% !important;
+            row-gap: 14px !important;
+          }
+          .lf-tl::before {
+            content: "";
+            position: absolute;
+            left: 27px;
+            top: 28px;
+            bottom: 28px;
+            width: 3px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #17AEB9, #5B5BD6 30%, #B98200 58%, #C4373C 80%, #12B981);
+          }
+          .lf-tl > [aria-hidden] {
+            display: none !important;
+          }
+          .lf-tl > div:not([aria-hidden]) {
+            display: grid !important;
+            grid-template-rows: auto !important;
+            grid-template-columns: 56px minmax(0, 1fr) !important;
+            column-gap: 14px;
+            padding: 0 !important;
+            align-items: start;
+          }
+          .lf-tl > div:not([aria-hidden]) > div {
+            min-height: 0 !important;
+          }
+          .lf-tl > div:not([aria-hidden]) > div:nth-child(1),
+          .lf-tl > div:not([aria-hidden]) > div:nth-child(3) {
+            grid-column: 2;
+            grid-row: 1;
+            justify-content: flex-start !important;
+          }
+          .lf-tl > div:not([aria-hidden]) > div:nth-child(1):empty,
+          .lf-tl > div:not([aria-hidden]) > div:nth-child(3):empty {
+            display: none;
+          }
+          .lf-tl > div:not([aria-hidden]) > div:nth-child(2) {
+            grid-column: 1;
+            grid-row: 1;
+            align-self: start;
+            display: block !important;
+          }
+          .lf-tl > div:not([aria-hidden]) > div > div[style*="width: 2px"] {
+            display: none !important;
+          }
+          .lf-tl [data-rv] {
+            border-top-width: 1px !important;
+            border-bottom-width: 1px !important;
+            border-left: 3px solid #17AEB9 !important;
+            padding: 14px 16px !important;
+            box-shadow: 0 14px 28px -24px rgba(15, 60, 66, .5) !important;
+          }
         }
       `}</style>
 
@@ -128,7 +185,7 @@ export default function FrameworkTimeline({
               }}
             />
 
-            {/* Running dot — matches .lf-tl running dot in HTML */}
+            {/* Running dot */}
             <div
               aria-hidden="true"
               style={{

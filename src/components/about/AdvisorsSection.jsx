@@ -53,7 +53,6 @@ export default function AdvisorsSection() {
     fetchAdvisors();
   }, []);
 
-  // Generate complete image URL
   const getImageUrl = (image) => {
     if (!image) return "/assets/advisor-placeholder.png";
 
@@ -64,10 +63,7 @@ export default function AdvisorsSection() {
     return `${host.replace(/\/+$/, "")}/${image.replace(/^\/+/, "")}`;
   };
 
-  // Show only first 7 advisors
   const displayedAdvisors = advisors.slice(0, 7);
-
-  // Remaining advisors count
   const remainingAdvisors = Math.max(advisors.length - 7, 0);
 
   return (
@@ -81,15 +77,26 @@ export default function AdvisorsSection() {
     >
       <style>{`
         @media (max-width: 860px) {
-          /* Flip the order: right copy column on top, left photos column below */
+          /* Stack columns, right side on top */
           .advisors-wrap {
             flex-direction: column-reverse !important;
           }
+
+          /* CRITICAL FIX: reset flex-basis so columns size to content
+             instead of forcing 420px/460px HEIGHT when stacked */
+          .advisors-left,
+          .advisors-right {
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            min-width: 0 !important;
+          }
+
           .advisors-left {
             border-right: none !important;
             border-top: 1px solid #DBEDEF !important;
             gap: 22px !important;
           }
+
           .advisors-right {
             align-items: center !important;
             text-align: center;
@@ -117,8 +124,10 @@ export default function AdvisorsSection() {
           .advisors-stats {
             margin-left: auto !important;
             margin-right: auto !important;
+            width: 100%;
           }
         }
+
         @media (max-width: 560px) {
           .advisors-photo-grid {
             grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -131,9 +140,13 @@ export default function AdvisorsSection() {
           .advisors-expertise li {
             font-size: 13.5px !important;
           }
+          .advisors-stats {
+            flex-direction: column !important;
+          }
           .advisors-stats > div {
             padding: 13px 14px !important;
-            flex: 1 1 100% !important;
+            flex: 0 0 auto !important;
+            width: 100% !important;
             border-right: none !important;
             border-bottom: 1px solid #DBEDEF;
           }

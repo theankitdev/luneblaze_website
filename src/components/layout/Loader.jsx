@@ -50,10 +50,18 @@ export default function Loader() {
           background-size: 30px 30px;
         }
         #lb-loader .lb-mark {
-          position: relative; width: 132px; height: 132px;
+          position: relative;
+          width: 132px; height: 132px;
+          aspect-ratio: 1 / 1;
+          flex: none;
         }
         #lb-loader .lb-mark svg {
-          position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+          position: absolute; inset: 0;
+          width: 100%; height: 100%;
+          overflow: visible;
+          /* Interpret transform-origin in SVG viewBox units,
+             not the element's rendered bounding box. */
+          transform-box: view-box;
         }
         #lb-loader .lb-core {
           position: absolute; inset: 26px;
@@ -72,14 +80,23 @@ export default function Loader() {
           color: #17AEB9;
           animation: lbLoadPulse 2s ease-in-out infinite;
         }
+
+        /* Rotating groups — origin set ONCE in SVG units (66,66),
+           never overridden at any breakpoint. This is what keeps
+           the circle perfectly circular at every container size. */
+        #lb-loader .lb-ring-outer,
+        #lb-loader .lb-ring-inner,
+        #lb-loader .lb-ring-arc,
+        #lb-loader .lb-orbit {
+          transform-origin: 66px 66px;
+          transform-box: view-box;
+        }
+
         #lb-loader .lb-ring-outer { animation: lbLoadSpin 14s linear infinite; }
         #lb-loader .lb-ring-inner { animation: lbLoadSpin 10s linear infinite reverse; }
         #lb-loader .lb-ring-arc   { animation: lbLoadSpin 1.5s cubic-bezier(.5,.15,.35,.9) infinite; }
         #lb-loader .lb-orbit      { animation: lbLoadSpin 6s linear infinite; }
-        #lb-loader .lb-ring-outer,
-        #lb-loader .lb-ring-inner,
-        #lb-loader .lb-ring-arc,
-        #lb-loader .lb-orbit { transform-origin: 66px 66px; }
+
         #lb-loader .lb-cap {
           position: relative;
           display: flex; flex-direction: column; align-items: center; gap: 11px;
@@ -110,17 +127,25 @@ export default function Loader() {
           0%   { transform: translateX(-110%); }
           100% { transform: translateX(360%); }
         }
+
+        /* ── Small screens: shrink the container only.
+             transform-origin is NOT touched here — it stays 66px 66px
+             in SVG units, so the circle remains perfect at every size. ── */
         @media (max-width: 560px) {
           #lb-loader { gap: 20px; }
           #lb-loader .lb-mark { width: 104px; height: 104px; }
-          #lb-loader .lb-core { inset: 21px; }
+          #lb-loader .lb-core { inset: 20px; }
           #lb-loader .lb-core img { width: 34px; }
           #lb-loader .lb-bar { width: 104px; }
-          #lb-loader .lb-ring-outer,
-          #lb-loader .lb-ring-inner,
-          #lb-loader .lb-ring-arc,
-          #lb-loader .lb-orbit { transform-origin: 52px 52px; }
         }
+
+        @media (max-width: 360px) {
+          #lb-loader .lb-mark { width: 88px; height: 88px; }
+          #lb-loader .lb-core { inset: 17px; }
+          #lb-loader .lb-core img { width: 28px; }
+          #lb-loader .lb-bar { width: 88px; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           #lb-loader * { animation: none !important; }
         }

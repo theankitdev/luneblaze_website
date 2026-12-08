@@ -1,7 +1,52 @@
 // src/components/about/StorySection.jsx
 "use client";
 
+import { useEffect } from "react";
+
 export default function StorySection() {
+  // responsive style injection (only the parts that can't be done inline)
+  useEffect(() => {
+    const id = "story-section-responsive";
+    if (document.getElementById(id)) return;
+
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent = `
+      @media (max-width: 900px) {
+        .story-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        /* make the last card span full width so 3 cards read nicely as 2 + 1 */
+        .story-grid > div:last-child {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 560px) {
+        .story-grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .story-grid > div:last-child {
+          grid-column: auto;
+        }
+        .story-card {
+          padding: 18px 16px !important;
+        }
+        .story-card h3 {
+          font-size: 16.5px !important;
+        }
+        .story-card p {
+          font-size: 14px !important;
+        }
+        .story-num {
+          width: 34px !important;
+          height: 34px !important;
+          font-size: 13px !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }, []);
+
   return (
     <section
       id="story"
@@ -58,6 +103,7 @@ export default function StorySection() {
 
         <div
           data-solgrid=""
+          className="story-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3,minmax(0,1fr))",
@@ -86,6 +132,7 @@ export default function StorySection() {
               key={c.n}
               data-reveal=""
               data-delay={i * 60}
+              className="story-card"
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -94,7 +141,8 @@ export default function StorySection() {
                 border: "1px solid #E4EEEF",
                 borderRadius: 10,
                 padding: "22px 20px",
-                transition: "transform .3s cubic-bezier(.22,.8,.2,1),border-color .3s ease,box-shadow .3s ease",
+                transition:
+                  "transform .3s cubic-bezier(.22,.8,.2,1),border-color .3s ease,box-shadow .3s ease",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-5px)";
@@ -108,6 +156,7 @@ export default function StorySection() {
               }}
             >
               <span
+                className="story-num"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -125,10 +174,25 @@ export default function StorySection() {
                 {c.n}
               </span>
               <div>
-                <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, letterSpacing: "-.015em", color: "#152A2E" }}>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: 18,
+                    fontWeight: 800,
+                    letterSpacing: "-.015em",
+                    color: "#152A2E",
+                  }}
+                >
                   {c.title}
                 </h3>
-                <p style={{ margin: "8px 0 0", fontSize: 15, lineHeight: 1.6, color: "#5F7175" }}>
+                <p
+                  style={{
+                    margin: "8px 0 0",
+                    fontSize: 15,
+                    lineHeight: 1.6,
+                    color: "#5F7175",
+                  }}
+                >
                   {c.desc}
                 </p>
               </div>

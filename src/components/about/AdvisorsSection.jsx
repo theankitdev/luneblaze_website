@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -80,10 +79,84 @@ export default function AdvisorsSection() {
         overflow: "hidden",
       }}
     >
-      <div style={{ position: "relative", display: "flex", flexWrap: "wrap" }}>
+      <style>{`
+        @media (max-width: 860px) {
+          /* Flip the order: right copy column on top, left photos column below */
+          .advisors-wrap {
+            flex-direction: column-reverse !important;
+          }
+          .advisors-left {
+            border-right: none !important;
+            border-top: 1px solid #DBEDEF !important;
+            gap: 22px !important;
+          }
+          .advisors-right {
+            align-items: center !important;
+            text-align: center;
+          }
+          .advisors-right h2 {
+            text-align: center;
+          }
+          .advisors-right p {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+          }
+          .advisors-expertise {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            max-width: 560px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            text-align: left;
+          }
+          .advisors-ctas {
+            justify-content: center !important;
+            width: 100%;
+          }
+          .advisors-photo-grid,
+          .advisors-stats {
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
+        }
+        @media (max-width: 560px) {
+          .advisors-photo-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+          }
+          .advisors-expertise {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 8px !important;
+          }
+          .advisors-expertise li {
+            font-size: 13.5px !important;
+          }
+          .advisors-stats > div {
+            padding: 13px 14px !important;
+            flex: 1 1 100% !important;
+            border-right: none !important;
+            border-bottom: 1px solid #DBEDEF;
+          }
+          .advisors-stats > div:last-child {
+            border-bottom: none;
+          }
+          .advisors-ctas {
+            flex-direction: column !important;
+            align-items: stretch !important;
+          }
+          .advisors-ctas a {
+            justify-content: center !important;
+          }
+        }
+      `}</style>
 
+      <div
+        className="advisors-wrap"
+        style={{ position: "relative", display: "flex", flexWrap: "wrap" }}
+      >
         {/* Left: photos + stats */}
         <div
+          className="advisors-left"
           style={{
             position: "relative",
             flex: "1 1 420px",
@@ -144,6 +217,7 @@ export default function AdvisorsSection() {
           {/* Dynamic advisor images */}
           <div
             data-reveal=""
+            className="advisors-photo-grid"
             style={{
               position: "relative",
               display: "grid",
@@ -215,6 +289,7 @@ export default function AdvisorsSection() {
           {/* Stats */}
           <div
             data-reveal=""
+            className="advisors-stats"
             style={{
               position: "relative",
               display: "flex",
@@ -270,6 +345,7 @@ export default function AdvisorsSection() {
         {/* Right: copy + expertise + CTAs */}
         <div
           data-reveal=""
+          className="advisors-right"
           style={{
             position: "relative",
             flex: "1 1 460px",
@@ -344,6 +420,7 @@ export default function AdvisorsSection() {
           </p>
 
           <ul
+            className="advisors-expertise"
             style={{
               listStyle: "none",
               margin: "4px 0 0",
@@ -378,6 +455,7 @@ export default function AdvisorsSection() {
 
           {/* CTAs */}
           <div
+            className="advisors-ctas"
             style={{
               display: "flex",
               flexWrap: "wrap",

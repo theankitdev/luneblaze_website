@@ -1,6 +1,8 @@
 // src/components/about/TeamSection.jsx
 "use client";
 
+import { useEffect } from "react";
+
 const TEAM = [
   {
     name: "Mahendra Manral",
@@ -26,6 +28,69 @@ const TEAM = [
 ];
 
 export default function TeamSection() {
+  useEffect(() => {
+    const id = "team-section-responsive";
+    if (document.getElementById(id)) return;
+
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent = `
+      @media (max-width: 860px) {
+        .team-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        /* 3rd card spans full row so 3 cards read as 2 + 1 */
+        .team-grid > div:last-child {
+          grid-column: 1 / -1;
+        }
+        /* when the last card is full-width, show it as a horizontal card */
+        .team-grid > div:last-child {
+          flex-direction: row;
+          align-items: stretch;
+        }
+        .team-grid > div:last-child > div[data-teamphoto] {
+          width: 40%;
+          aspect-ratio: auto;
+          align-self: stretch;
+        }
+        .team-grid > div:last-child > div[data-teamphoto] > image-slot {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      @media (max-width: 560px) {
+        .team-grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .team-grid > div:last-child {
+          grid-column: auto;
+          flex-direction: column;
+        }
+        .team-grid > div:last-child > div[data-teamphoto] {
+          width: 100%;
+          aspect-ratio: 1 / 1;
+        }
+        .team-card-body {
+          padding: 16px 16px 18px !important;
+          gap: 6px !important;
+        }
+        .team-name {
+          font-size: 17px !important;
+        }
+        .team-role {
+          font-size: 11.5px !important;
+        }
+        .team-bio {
+          font-size: 13px !important;
+          line-height: 1.62 !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }, []);
+
   return (
     <section
       id="team"
@@ -71,6 +136,7 @@ export default function TeamSection() {
 
         <div
           data-teamgrid=""
+          className="team-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3,minmax(0,1fr))",
@@ -91,7 +157,8 @@ export default function TeamSection() {
                 border: "1px solid #DCEAEC",
                 borderRadius: 10,
                 overflow: "hidden",
-                transition: "transform .34s cubic-bezier(.22,.8,.2,1),border-color .34s ease,box-shadow .34s ease",
+                transition:
+                  "transform .34s cubic-bezier(.22,.8,.2,1),border-color .34s ease,box-shadow .34s ease",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-7px)";
@@ -122,14 +189,51 @@ export default function TeamSection() {
                   placeholder={m.placeholder}
                 />
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "clamp(17px,1.9vw,23px)", flex: 1 }}>
-                <span style={{ display: "block", fontSize: "clamp(17px,1.7vw,20px)", fontWeight: 800, letterSpacing: "-.022em", color: "#152A2E" }}>
+              <div
+                className="team-card-body"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                  padding: "clamp(17px,1.9vw,23px)",
+                  flex: 1,
+                }}
+              >
+                <span
+                  className="team-name"
+                  style={{
+                    display: "block",
+                    fontSize: "clamp(17px,1.7vw,20px)",
+                    fontWeight: 800,
+                    letterSpacing: "-.022em",
+                    color: "#152A2E",
+                  }}
+                >
                   {m.name}
                 </span>
-                <span style={{ display: "block", fontSize: 12, fontWeight: 800, letterSpacing: ".05em", textTransform: "uppercase", color: "#0E8B95" }}>
+                <span
+                  className="team-role"
+                  style={{
+                    display: "block",
+                    fontSize: 12,
+                    fontWeight: 800,
+                    letterSpacing: ".05em",
+                    textTransform: "uppercase",
+                    color: "#0E8B95",
+                  }}
+                >
                   {m.role}
                 </span>
-                <p style={{ margin: "5px 0 0", fontSize: 13, lineHeight: 1.66, color: "#5F7175", flex: 1 }}>
+                <p
+                  className="team-bio"
+                  style={{
+                    margin: "5px 0 0",
+                    fontSize: 13,
+                    lineHeight: 1.66,
+                    color: "#5F7175",
+                    flex: 1,
+                  }}
+                >
                   {m.bio}
                 </p>
               </div>

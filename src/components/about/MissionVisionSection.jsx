@@ -1,6 +1,8 @@
 // src/components/about/MissionVisionSection.jsx
 "use client";
 
+import { useEffect } from "react";
+
 function IconShield() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -41,6 +43,44 @@ const VISION_POINTS = [
 ];
 
 export default function MissionVisionSection() {
+  useEffect(() => {
+    const id = "mission-vision-responsive";
+    if (document.getElementById(id)) return;
+
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent = `
+      @media (max-width: 860px) {
+        .mv-grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+          gap: 14px !important;
+        }
+      }
+      @media (max-width: 560px) {
+        .mv-card {
+          gap: 13px !important;
+          border-radius: 10px !important;
+        }
+        .mv-card h3 {
+          font-size: 19px !important;
+        }
+        .mv-card > p {
+          font-size: 14px !important;
+          line-height: 1.65 !important;
+        }
+        .mv-card-badge {
+          width: 42px !important;
+          height: 42px !important;
+          box-shadow: 0 0 0 6px rgba(228, 245, 246, 0.4) !important;
+        }
+        .mv-point {
+          font-size: 13px !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }, []);
+
   return (
     <section
       id="mission"
@@ -86,6 +126,7 @@ export default function MissionVisionSection() {
 
         <div
           data-mvgrid=""
+          className="mv-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(2,minmax(0,1fr))",
@@ -97,6 +138,7 @@ export default function MissionVisionSection() {
           <div
             data-mvcard=""
             data-reveal=""
+            className="mv-card"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -121,6 +163,7 @@ export default function MissionVisionSection() {
           >
             <span
               aria-hidden="true"
+              className="mv-card-badge"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -168,7 +211,11 @@ export default function MissionVisionSection() {
             </p>
             <div style={{ display: "grid", gap: 9, paddingTop: 15, borderTop: "1px solid #EDF4F5" }}>
               {MISSION_POINTS.map((p) => (
-                <span key={p} style={{ display: "flex", gap: 9, fontSize: 12.5, lineHeight: 1.55, fontWeight: 600, color: "#3E5257" }}>
+                <span
+                  key={p}
+                  className="mv-point"
+                  style={{ display: "flex", gap: 9, fontSize: 12.5, lineHeight: 1.55, fontWeight: 600, color: "#3E5257" }}
+                >
                   <Check color="#17AEB9" />
                   {p}
                 </span>
@@ -180,6 +227,7 @@ export default function MissionVisionSection() {
           <div
             data-mvcard=""
             data-reveal=""
+            className="mv-card"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -204,6 +252,7 @@ export default function MissionVisionSection() {
           >
             <span
               aria-hidden="true"
+              className="mv-card-badge"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -252,7 +301,11 @@ export default function MissionVisionSection() {
             </p>
             <div style={{ display: "grid", gap: 9, paddingTop: 15, borderTop: "1px solid #EDF4F5" }}>
               {VISION_POINTS.map((p) => (
-                <span key={p} style={{ display: "flex", gap: 9, fontSize: 12.5, lineHeight: 1.55, fontWeight: 600, color: "#3E5257" }}>
+                <span
+                  key={p}
+                  className="mv-point"
+                  style={{ display: "flex", gap: 9, fontSize: 12.5, lineHeight: 1.55, fontWeight: 600, color: "#3E5257" }}
+                >
                   <Check color="#5B5BD6" />
                   {p}
                 </span>

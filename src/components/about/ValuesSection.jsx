@@ -1,6 +1,8 @@
 // src/components/about/ValuesSection.jsx
 "use client";
 
+import { useEffect } from "react";
+
 const VALUES = [
   {
     n: "01",
@@ -35,6 +37,41 @@ const VALUES = [
 ];
 
 export default function ValuesSection() {
+  useEffect(() => {
+    const id = "values-section-responsive";
+    if (document.getElementById(id)) return;
+
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent = `
+      @media (max-width: 900px) {
+        .values-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+      @media (max-width: 560px) {
+        .values-grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .values-card {
+          padding: 18px 16px !important;
+        }
+        .values-card h3 {
+          font-size: 15.5px !important;
+        }
+        .values-card p {
+          font-size: 13.5px !important;
+        }
+        .values-num {
+          width: 34px !important;
+          height: 34px !important;
+          font-size: 12.5px !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }, []);
+
   return (
     <section
       id="values"
@@ -88,6 +125,7 @@ export default function ValuesSection() {
 
         <div
           data-solgrid=""
+          className="values-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3,minmax(0,1fr))",
@@ -100,6 +138,7 @@ export default function ValuesSection() {
               key={c.n}
               data-reveal=""
               data-delay={(i % 3) * 60}
+              className="values-card"
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -108,7 +147,8 @@ export default function ValuesSection() {
                 border: "1px solid #E4EEEF",
                 borderRadius: 10,
                 padding: "20px 19px",
-                transition: "transform .3s cubic-bezier(.22,.8,.2,1),border-color .3s ease,box-shadow .3s ease",
+                transition:
+                  "transform .3s cubic-bezier(.22,.8,.2,1),border-color .3s ease,box-shadow .3s ease",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-5px)";
@@ -122,6 +162,7 @@ export default function ValuesSection() {
               }}
             >
               <span
+                className="values-num"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -139,10 +180,25 @@ export default function ValuesSection() {
                 {c.n}
               </span>
               <div>
-                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, letterSpacing: "-.015em", color: "#152A2E" }}>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontSize: 16,
+                    fontWeight: 800,
+                    letterSpacing: "-.015em",
+                    color: "#152A2E",
+                  }}
+                >
                   {c.title}
                 </h3>
-                <p style={{ margin: "8px 0 0", fontSize: 14, lineHeight: 1.6, color: "#5F7175" }}>
+                <p
+                  style={{
+                    margin: "8px 0 0",
+                    fontSize: 14,
+                    lineHeight: 1.6,
+                    color: "#5F7175",
+                  }}
+                >
                   {c.desc}
                 </p>
               </div>

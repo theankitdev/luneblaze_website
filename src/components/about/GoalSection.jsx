@@ -1,6 +1,8 @@
 // src/components/about/GoalSection.jsx
 "use client";
 
+import { useEffect } from "react";
+
 function GoalIcon({ kind }) {
   const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" };
   if (kind === "target")
@@ -103,6 +105,50 @@ const GOALS = [
 ];
 
 export default function GoalSection() {
+  useEffect(() => {
+    const id = "goal-section-responsive";
+    if (document.getElementById(id)) return;
+
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent = `
+      @media (max-width: 900px) {
+        .goal-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+      @media (max-width: 560px) {
+        .goal-grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .goal-card {
+          padding: 17px 16px !important;
+          gap: 11px !important;
+        }
+        .goal-card h3 {
+          font-size: 16px !important;
+        }
+        .goal-card p {
+          font-size: 13px !important;
+          line-height: 1.62 !important;
+        }
+        .goal-card-badge {
+          width: 38px !important;
+          height: 38px !important;
+          box-shadow: 0 0 0 5px var(--ring) !important;
+        }
+        .goal-footer {
+          padding: 15px 16px !important;
+        }
+        .goal-footer span {
+          font-size: 13px !important;
+          text-align: center;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }, []);
+
   return (
     <section
       id="goal"
@@ -163,6 +209,7 @@ export default function GoalSection() {
 
         <div
           data-goalgrid=""
+          className="goal-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3,minmax(0,1fr))",
@@ -176,6 +223,7 @@ export default function GoalSection() {
               data-goalcard=""
               data-reveal=""
               data-delay={(i % 3) * 70}
+              className="goal-card"
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -184,7 +232,8 @@ export default function GoalSection() {
                 border: "1px solid #DCEAEC",
                 borderRadius: 10,
                 padding: "clamp(19px,2.1vw,26px)",
-                transition: "transform .32s cubic-bezier(.22,.8,.2,1),border-color .32s ease,box-shadow .32s ease",
+                transition:
+                  "transform .32s cubic-bezier(.22,.8,.2,1),border-color .32s ease,box-shadow .32s ease",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-6px)";
@@ -199,6 +248,7 @@ export default function GoalSection() {
             >
               <span
                 aria-hidden="true"
+                className="goal-card-badge"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -210,6 +260,7 @@ export default function GoalSection() {
                   boxShadow: `0 0 0 6px ${g.ring}`,
                   background: g.bg,
                   color: g.color,
+                  "--ring": g.ring,
                 }}
               >
                 <GoalIcon kind={g.icon} />
@@ -228,6 +279,7 @@ export default function GoalSection() {
 
         <div
           data-reveal=""
+          className="goal-footer"
           style={{
             display: "flex",
             flexWrap: "wrap",

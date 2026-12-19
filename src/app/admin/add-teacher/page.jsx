@@ -1,12 +1,12 @@
 "use client";
-import axios from 'axios';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { isAuthenticated } from '@/services/admin-auth';
-import _sidebar from '@/components/admin/_sidebar';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import useSWR from 'swr';
+import axios from "axios";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { isAuthenticated } from "@/services/admin-auth";
+import _sidebar from "@/components/admin/_sidebar";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import useSWR from "swr";
 
 // import { BASE_URL } from '../api/constants';
 import Image from "next/image";
@@ -17,8 +17,10 @@ const fetcher = (...args) => fetch(...args).then((res) => res.json());
 // Utility function to convert and compress images to WebP
 const convertToWebP = (file, quality = 0.8) => {
   return new Promise((resolve, reject) => {
-    if (typeof window === 'undefined') {
-      reject(new Error('convertToWebP can only be used in browser environment'));
+    if (typeof window === "undefined") {
+      reject(
+        new Error("convertToWebP can only be used in browser environment"),
+      );
       return;
     }
 
@@ -28,26 +30,26 @@ const convertToWebP = (file, quality = 0.8) => {
       const img = new window.Image();
       img.src = event.target.result;
       img.onload = () => {
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
         canvas.width = img.width;
         canvas.height = img.height;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0);
         canvas.toBlob(
           (blob) => {
             if (blob) {
               const webpFile = new File(
                 [blob],
-                file.name.replace(/\.(jpg|jpeg|png)$/i, '.webp'),
-                { type: 'image/webp' }
+                file.name.replace(/\.(jpg|jpeg|png)$/i, ".webp"),
+                { type: "image/webp" },
               );
               resolve(webpFile);
             } else {
-              reject(new Error('Canvas to Blob conversion failed'));
+              reject(new Error("Canvas to Blob conversion failed"));
             }
           },
-          'image/webp',
-          quality
+          "image/webp",
+          quality,
         );
       };
       img.onerror = reject;
@@ -68,47 +70,55 @@ export default function addTeacher() {
   const [teacherProfile, setTeacherProfile] = useState(null);
 
   const [mzData, setMZData] = useState({
-    teacherName: '',
-    teacherDesignation: '',
-    role: '',
+    teacherName: "",
+    teacherDesignation: "",
+    role: "",
     // instagram: '',
     // facebook: '',
     // twitter: '',
     // linkedin: '',
-    bio: '',
-    about: '',
-    experience: '',
+    bio: "",
+    about: "",
+    experience: "",
     technology: 50,
     marketing: 50,
-    business: 50
+    business: 50,
   });
 
   const resetForm = () => {
     setMZData({
-      teacherName: '',
-      teacherDesignation: '',
-      role: '',
+      teacherName: "",
+      teacherDesignation: "",
+      role: "",
       // instagram: '',
       // facebook: '',
       // twitter: '',
       // linkedin: '',
-      bio: '',
-      about: '',
-      experience: '',
+      bio: "",
+      about: "",
+      experience: "",
       technology: 50,
       marketing: 50,
-      business: 50
+      business: 50,
     });
-    setTeacherProfile(null)
+    setTeacherProfile(null);
   };
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      const { teacherName, teacherDesignation, role, bio, about, experience, technology, marketing, business } = mzData;
-
+      const {
+        teacherName,
+        teacherDesignation,
+        role,
+        bio,
+        about,
+        experience,
+        technology,
+        marketing,
+        business,
+      } = mzData;
 
       if (
         !teacherName ||
@@ -121,19 +131,25 @@ export default function addTeacher() {
         !marketing ||
         !business
       ) {
-        toast.error('All fields are required', {
-          position: toast.POSITION.TOP_CENTER,
-        });
-        return
-      }
-
-      if (technology < 0 || technology > 100 || marketing < 0 || marketing > 100 || business < 0 || business > 100) {
-        toast.error('Each value should be between 0 and 100', {
-          position: toast.POSITION.TOP_CENTER,
+        toast.error("All fields are required", {
+          position: "top-center",
         });
         return;
       }
 
+      if (
+        technology < 0 ||
+        technology > 100 ||
+        marketing < 0 ||
+        marketing > 100 ||
+        business < 0 ||
+        business > 100
+      ) {
+        toast.error("Each value should be between 0 and 100", {
+          position: "top-center",
+        });
+        return;
+      }
 
       // let socialLinks = {
       //   instagram,
@@ -144,58 +160,56 @@ export default function addTeacher() {
 
       let teacherPersonalInroduction = {
         bio,
-        about
-      }
+        about,
+      };
 
       let skills = {
         technology,
         marketing,
-        business
-      }
+        business,
+      };
 
       let data = new FormData();
 
-      data.append('teacher_name', teacherName);
-      data.append('teacher_designation', teacherDesignation);
-      data.append('role', role);
+      data.append("teacher_name", teacherName);
+      data.append("teacher_designation", teacherDesignation);
+      data.append("role", role);
       // data.append('teacher_social_links', JSON.stringify(socialLinks));
-      data.append('teacher_personal_introduction', JSON.stringify(teacherPersonalInroduction));
-      data.append('teacher_personal_experience', experience);
-      data.append('teacher_skills', JSON.stringify(skills));
-      data.append('teacher_profile_picture', teacherProfile);
-
-
+      data.append(
+        "teacher_personal_introduction",
+        JSON.stringify(teacherPersonalInroduction),
+      );
+      data.append("teacher_personal_experience", experience);
+      data.append("teacher_skills", JSON.stringify(skills));
+      data.append("teacher_profile_picture", teacherProfile);
 
       setLoading(true);
 
       // post request for adding internships to db
       const res = await axios({
         url: `${process.env.NEXT_PUBLIC_API_BASE_URL}addTeacher.json`,
-        method: 'POST',
+        method: "POST",
         data: data,
         headers: {
-          'Content-Type': 'multipart/form-data',
+          "Content-Type": "multipart/form-data",
         },
-      }
-      );
-
-
+      });
 
       if (res.status === 201) {
         console.log(res, "1");
         setLoading(false);
         // success submission
-        toast.success('Teacher Added', {
-          position: toast.POSITION.TOP_CENTER,
+        toast.success("Teacher Added", {
+          position: "top-center",
         });
-        resetForm()
+        resetForm();
       } else {
         console.log(res, "2");
         setLoading(false);
-        console.log(res)
+        console.log(res);
         // errors
-        toast.error('Inernship failed!.:', {
-          position: toast.POSITION.TOP_CENTER,
+        toast.error("Inernship failed!.:", {
+          position: "top-center",
         });
       }
       console.log(res);
@@ -203,9 +217,8 @@ export default function addTeacher() {
       // errors
       setLoading(false);
       console.log(err.response, "error");
-      toast.error('Submission failed! ' + err.response.data?.message, {
-        position: toast.POSITION.TOP_CENTER,
-
+      toast.error("Submission failed! " + err.response.data?.message, {
+        position: "top-center",
       });
     }
   };
@@ -216,33 +229,33 @@ export default function addTeacher() {
       try {
         const webpFile = await convertToWebP(file);
         setTeacherProfile(webpFile);
-        toast.success('Profile picture converted to WebP format', {
-          position: toast.POSITION.TOP_CENTER,
+        toast.success("Profile picture converted to WebP format", {
+          position: "top-center",
         });
       } catch (error) {
-        console.error('Error converting profile picture:', error);
-        toast.error('Failed to convert profile picture', {
-          position: toast.POSITION.TOP_CENTER,
+        console.error("Error converting profile picture:", error);
+        toast.error("Failed to convert profile picture", {
+          position: "top-center",
         });
       }
     }
-  }
+  };
 
   useEffect(() => {
-    isAuthenticated('/admin/login', router, false);
+    isAuthenticated("/admin/login", router, false);
   }, [isAuthenticated]);
-
-
 
   return (
     <>
-<div style={{ display: 'flex', }}>
+      <div style={{ display: "flex" }}>
         <_sidebar />
-        {loading ? <LoadingComponent progress={progress} /> : (
-          <div style={{ height: '100vh', width: '100vw' }}>
-            <div style={{ height: '100vh' }} className="flex">
+        {loading ? (
+          <LoadingComponent progress={progress} />
+        ) : (
+          <div style={{ height: "100vh", width: "100vw" }}>
+            <div style={{ height: "100vh" }} className="flex">
               <div
-                style={{ height: '70vh', width: '70vw' }}
+                style={{ height: "70vh", width: "70vw" }}
                 className="flex mx-auto my-auto flex-col"
               >
                 <h3>Add Advisor</h3>
@@ -251,13 +264,18 @@ export default function addTeacher() {
                   <form>
                     {/* Teacher Information */}
                     <div className="form-group mb-6">
-                      <label htmlFor="teacherName" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="teacherName"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         Name
                       </label>
                       <input
                         type="text"
                         value={mzData.teacherName}
-                        onChange={(e) => setMZData({ ...mzData, teacherName: e.target.value })}
+                        onChange={(e) =>
+                          setMZData({ ...mzData, teacherName: e.target.value })
+                        }
                         className="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
                         id="teacherName"
                         placeholder="Advisor's Name"
@@ -265,13 +283,21 @@ export default function addTeacher() {
                       />
                     </div>
                     <div className="form-group mb-6">
-                      <label htmlFor="teacherDesignation" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="teacherDesignation"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         Designation
                       </label>
                       <input
                         type="text"
                         value={mzData.teacherDesignation}
-                        onChange={(e) => setMZData({ ...mzData, teacherDesignation: e.target.value })}
+                        onChange={(e) =>
+                          setMZData({
+                            ...mzData,
+                            teacherDesignation: e.target.value,
+                          })
+                        }
                         className="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
                         id="teacherDesignation"
                         placeholder="Advisor's Designation"
@@ -281,17 +307,23 @@ export default function addTeacher() {
 
                     {/* Authority/Technical Member Option */}
                     <div className="form-group mb-6">
-                      <label htmlFor="role" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="role"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         Role
                       </label>
                       <select
                         value={mzData.role}
-                        onChange={(e) => setMZData({ ...mzData, role: e.target.value })}
+                        onChange={(e) =>
+                          setMZData({ ...mzData, role: e.target.value })
+                        }
                         className="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
                         id="role"
                         required
                       >
                         <option value="">Select Role</option>
+                        <option value="Core Team">Core Team</option>
                         <option value="naac">NAAC</option>
                         <option value="sqaaf">SQAAF</option>
                       </select>
@@ -331,23 +363,33 @@ export default function addTeacher() {
                     </div> */}
                     {/* Personal Introduction */}
                     <div className="form-group mb-6">
-                      <label htmlFor="teacherBio" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="teacherBio"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         Bio
                       </label>
                       <textarea
                         value={mzData.bio}
-                        onChange={(e) => setMZData({ ...mzData, bio: e.target.value })}
+                        onChange={(e) =>
+                          setMZData({ ...mzData, bio: e.target.value })
+                        }
                         className="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
                         id="teacherBio"
                         placeholder="Advisor's Bio"
                         required
                       />
-                      <label htmlFor="teacherAbout" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="teacherAbout"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         About
                       </label>
                       <textarea
                         value={mzData.about}
-                        onChange={(e) => setMZData({ ...mzData, about: e.target.value })}
+                        onChange={(e) =>
+                          setMZData({ ...mzData, about: e.target.value })
+                        }
                         className="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
                         id="teacherAbout"
                         placeholder="Advisor's About..."
@@ -355,12 +397,17 @@ export default function addTeacher() {
                       />
                     </div>
                     <div className="form-group mb-6">
-                      <label htmlFor="teacherBio" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="teacherBio"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         Associate with School / College
                       </label>
                       <textarea
                         value={mzData.experience}
-                        onChange={(e) => setMZData({ ...mzData, experience: e.target.value })}
+                        onChange={(e) =>
+                          setMZData({ ...mzData, experience: e.target.value })
+                        }
                         className="form-control block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
                         id="teacherBio"
                         // placeholder=""
@@ -402,7 +449,10 @@ export default function addTeacher() {
                     </div> */}
 
                     <div className="form-group mb-6">
-                      <label htmlFor="teacherProfile" className="form-label inline-block mb-2 text-gray-700">
+                      <label
+                        htmlFor="teacherProfile"
+                        className="form-label inline-block mb-2 text-gray-700"
+                      >
                         Advisor Picture
                       </label>
                       <input
@@ -421,17 +471,13 @@ export default function addTeacher() {
                     >
                       SUBMIT
                     </button>
-
-
                   </form>
-
                 </div>
               </div>
             </div>
           </div>
-        )
-        }
-      </div >
+        )}
+      </div>
       <ToastContainer />
     </>
   );
@@ -445,8 +491,10 @@ const LoadingComponent = ({ progress }) => {
           <div className="w-[10vh] h-[10vh]  border-y-4 border-red-900 rounded-full  "></div>
         </div>
         {/* <SimpleProgressBar progress={progress} /> */}
-        <div className="text-gray-900">Please wait teacher are being Added, do not close the window...</div>
+        <div className="text-gray-900">
+          Please wait teacher are being Added, do not close the window...
+        </div>
       </div>
     </div>
   );
-}
+};

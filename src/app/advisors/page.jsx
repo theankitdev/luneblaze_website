@@ -181,224 +181,97 @@ export default function AdvisorsPage() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden border-b border-[#D6E3E5] bg-[#F8FCFC]">
-        {/* Background */}
+
+      <section className="relative overflow-hidden border-b border-[#D6E3E5] bg-white">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle,rgba(23,174,185,.22) 1px,transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
-        />
+          className="pointer-events-none absolute inset-0"
+        >
+          <div
+            className="absolute inset-0 opacity-[0.26]"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle,rgba(23,174,185,.22) 1.1px,transparent 1.1px)",
+              backgroundSize: "30px 30px",
+              animation: "lbGridPan 44s linear infinite",
+            }}
+          />
 
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-16">
-          {/* LEFT CONTENT */}
-          <div className="max-w-[650px]">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#BEE2E6] bg-[#DFF1F3] px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#0E7A83]">
-              <span className="h-2 w-2 rounded-full bg-[#17AEB9]" />
-              Our Advisors
-            </span>
+          <div
+            className="absolute"
+            style={{
+              top: "-24%",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "min(880px,94vw)",
+              height: "min(880px,94vw)",
+              animation: "lbSpin 150s linear infinite",
+            }}
+          >
+            <div className="absolute inset-0 rounded-full border border-[rgba(23,174,185,.14)]" />
+            <div className="absolute inset-[18%] rounded-full border border-dashed border-[rgba(23,174,185,.13)]" />
+          </div>
+        </div>
 
-            <h1 className="mt-6 text-[clamp(34px,4.5vw,60px)] font-extrabold leading-[1.08] tracking-[-.04em] text-[#152A2E]">
-              Guided by Experience.
-              <span className="mt-2 block text-[#17AEB9]">
-                Strengthened by Expertise.
-              </span>
-            </h1>
+        <div className="relative mx-auto flex max-w-[1000px] flex-col items-center px-5 pb-14 pt-12 text-center sm:px-8 lg:pt-18">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#BEE2E6] bg-[#DFF1F3] px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#0E7A83]">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#17AEB9]"
+              style={{
+                animation: "lbPulse 2.4s ease-in-out infinite",
+              }}
+            />
+            Our advisors
+          </span>
 
-            <p className="mt-6 max-w-[580px] text-[15px] leading-[1.8] text-[#52676B] sm:text-[17px]">
-              A collective of education leaders, CBSE resource persons, master
-              trainers and accreditation specialists who work alongside
-              institutions on implementation, training and quality reviews.
-            </p>
+          <h1 className="mt-5 max-w-4xl text-balance text-[clamp(32px,4.4vw,58px)] font-extrabold leading-[1.05] tracking-[-.036em] text-[#152A2E]">
+            Guided by Experience.{" "}
+            <span className="text-[#17AEB9]">Strengthened by Expertise.</span>
+          </h1>
 
-            {/* Advisor avatars */}
-            <div className="mt-7 flex items-center gap-4">
-              <div className="flex -space-x-3">
-                {teachers.slice(0, 5).map((teacher) => (
-                  <img
-                    key={teacher.teacher_id}
-                    src={
-                      teacherImage(teacher) || "/assets/advisor-placeholder.png"
-                    }
-                    alt={teacher.teacher_name}
-                    className="h-12 w-12 rounded-full border-[3px] border-white object-cover shadow-md"
-                  />
-                ))}
-              </div>
-              <div>
-                <p className="text-sm font-extrabold text-[#152A2E]">
-                  Experienced professionals
-                </p>
-                <p className="mt-1 text-xs text-[#6A7C80]">
-                  Supporting institutional excellence
-                </p>
-              </div>
-            </div>
+          <p className="mx-auto mt-5 max-w-[62ch] text-[clamp(14.5px,1.15vw,17.5px)] leading-[1.66] text-[#4C6165]">
+            A collective of education leaders, CBSE resource persons, master
+            trainers and accreditation specialists who work alongside
+            institutions on implementation, training and quality reviews.
+          </p>
 
-            {/* Stats */}
-            <div className="mt-9 grid max-w-[540px] grid-cols-3 border border-[#D6E3E5] bg-white">
-              <div className="border-r border-[#DCEAEC] p-3 sm:p-4">
-                <p className="text-2xl font-extrabold text-[#0E8B95]">
-                  {teachers.length}+
-                </p>
-                <p className="mt-1 text-[11px] font-bold text-[#52676B]">
-                  Advisors
-                </p>
-              </div>
-
-              <div className="border-r border-[#DCEAEC] p-3 sm:p-4">
-                <p className="text-2xl font-extrabold text-[#152A2E]">
-                  {roles.length}
-                </p>
-                <p className="mt-1 text-[11px] font-bold text-[#52676B]">
-                  Expertise Areas
-                </p>
-              </div>
-
-              <div className="p-3 sm:p-4">
-                <p className="text-2xl font-extrabold text-[#152A2E]">10+</p>
-                <p className="mt-1 text-[11px] font-bold text-[#52676B]">
-                  Years Expertise
-                </p>
-              </div>
-            </div>
+          <div className="mt-7 flex -space-x-3">
+            {teachers.slice(0, 5).map((teacher) => (
+              <img
+                key={teacher.teacher_id}
+                src={teacherImage(teacher) || "/assets/advisor-placeholder.png"}
+                alt={teacher.teacher_name}
+                className="h-[54px] w-[54px] rounded-full border-[3px] border-white object-cover shadow-[0_10px_22px_-12px_rgba(15,60,66,.6)]"
+              />
+            ))}
           </div>
 
-          {/* RIGHT DASHBOARD PREVIEW */}
-          <div className="relative mx-auto w-full max-w-[620px] lg:ml-auto">
-            <div className="overflow-hidden rounded-xl border border-[#C9D9DC] bg-white shadow-[0_30px_80px_-35px_rgba(15,60,66,.3)]">
-              {/* Header */}
-              <div className="flex items-center justify-between border-b border-[#D6E3E5] bg-[#F7FAFA] px-4 py-4">
-                <b className="text-sm text-[#152A2E]">
-                  ◈ Luneblaze
-                  <span className="ml-2 font-medium text-[#6A7C80]">
-                    / Quality workspace
-                  </span>
-                </b>
-
-                <span className="rounded-full border border-[#B7E2E5] bg-[#EDF7F8] px-3 py-1 text-[10px] font-bold text-[#0E8B95]">
-                  ● Live Preview
-                </span>
-              </div>
-
-              {/* Dashboard */}
-              <div className="grid grid-cols-[125px_minmax(0,1fr)] sm:grid-cols-[155px_minmax(0,1fr)]">
-                {/* Sidebar */}
-                <aside className="border-r border-[#D6E3E5] py-4 text-xs font-semibold text-[#52676B]">
-                  {[
-                    "Dashboard",
-                    "Readiness",
-                    "Self Assessment",
-                    "Audits",
-                    "Improvement",
-                    "Reports",
-                  ].map((item, index) => (
-                    <div
-                      key={item}
-                      className={`truncate border-l-[3px] px-3 py-3 ${
-                        index === 0
-                          ? "border-[#17AEB9] bg-[#EDF7F8] text-[#0E8B95]"
-                          : "border-transparent"
-                      }`}
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </aside>
-
-                {/* Main content */}
-                <div className="min-w-0 p-3 sm:p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-extrabold text-[#152A2E] sm:text-base">
-                      Quality at a glance
-                    </h3>
-                    <span className="text-[#17AEB9]">↗</span>
-                  </div>
-
-                  <p className="mt-1 text-[10px] text-[#6A7C80] sm:text-xs">
-                    Your institution's improvement journey
-                  </p>
-
-                  {/* Stats */}
-                  <div className="mt-5 grid grid-cols-2 border border-[#D6E3E5]">
-                    <div className="border-r border-[#D6E3E5] p-3">
-                      <p className="text-[10px] font-bold text-[#6A7C80]">
-                        Readiness Score
-                      </p>
-                      <p className="mt-2 text-2xl font-extrabold text-[#152A2E]">
-                        78<span className="text-xs text-[#9AAAAD]"> /100</span>
-                      </p>
-                      <span className="text-[9px] text-[#0E8B95]">
-                        Documentation · Staff
-                      </span>
-                    </div>
-
-                    <div className="p-3">
-                      <p className="text-[10px] font-bold text-[#6A7C80]">
-                        Improvement Actions
-                      </p>
-                      <p className="mt-2 text-2xl font-extrabold text-[#152A2E]">
-                        18<span className="text-xs text-[#9AAAAD]"> /24</span>
-                      </p>
-                      <span className="text-[9px] text-[#0E8B95]">
-                        Completed this cycle
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Chart */}
-                  <div className="mt-6">
-                    <p className="text-[10px] font-extrabold tracking-wider text-[#6A7C80]">
-                      READINESS OVER TIME
-                    </p>
-
-                    <div className="mt-3 flex h-28 items-end gap-2 border-b border-[#D6E3E5] px-1">
-                      {[35, 48, 42, 62, 55, 72, 65, 88].map((height, index) => (
-                        <div
-                          key={index}
-                          className={`flex-1 rounded-t-sm ${
-                            index === 7 ? "bg-[#17AEB9]" : "bg-[#B7E2E5]"
-                          }`}
-                          style={{ height: `${height}%` }}
-                        />
-                      ))}
-                    </div>
-
-                    <div className="mt-2 flex justify-between text-[9px] font-bold text-[#9AAAAD]">
-                      {[
-                        "Jan",
-                        "Feb",
-                        "Mar",
-                        "Apr",
-                        "May",
-                        "Jun",
-                        "Jul",
-                        "Aug",
-                      ].map((month) => (
-                        <span key={month}>{month}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div className="mt-6 grid w-full max-w-[640px] grid-cols-3 border border-[#B2D6DB] bg-white">
+            <div className="border-r border-[#DCEAEC] p-4 text-left">
+              <span className="block text-[clamp(26px,2.8vw,36px)] font-extrabold leading-none tracking-[-.04em] text-[#0E8B95]">
+                {teachers.length}+
+              </span>
+              <span className="mt-1.5 block text-xs font-bold text-[#4C6165]">
+                Advisors
+              </span>
             </div>
 
-            {/* Floating card */}
-            <div className="absolute -bottom-7 -left-3 flex max-w-[270px] items-center gap-3 rounded-lg border border-[#C9D9DC] border-l-4 border-l-[#17AEB9] bg-white p-4 shadow-xl sm:-left-7">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#17AEB9] font-bold text-white">
-                ✓
+            <div className="border-r border-[#DCEAEC] p-4 text-left">
+              <span className="block text-[clamp(26px,2.8vw,36px)] font-extrabold leading-none tracking-[-.04em] text-[#152A2E]">
+                {roles.length}
               </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#152A2E]">
-                  Small actions. Lasting improvement.
-                </p>
-                <p className="mt-1 text-[10px] text-[#6A7C80]">
-                  Every task connected to a bigger quality goal.
-                </p>
-              </div>
+              <span className="mt-1.5 block text-xs font-bold text-[#4C6165]">
+                Areas of expertise
+              </span>
+            </div>
+
+            <div className="p-4 text-left">
+              <span className="block text-[clamp(26px,2.8vw,36px)] font-extrabold leading-none tracking-[-.04em] text-[#152A2E]">
+                10+
+              </span>
+              <span className="mt-1.5 block text-xs font-bold text-[#4C6165]">
+                Years of expertise
+              </span>
             </div>
           </div>
         </div>
@@ -504,7 +377,9 @@ export default function AdvisorsPage() {
           {/* ADVISOR CARDS */}
 
           {!loading && !error && (
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:mt-8">
+            <div
+              className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:mt-8"
+            >
               {shown.map((teacher) => {
                 // IMPORTANT: use the index from the full `teachers` list,
                 // so prev/next in the modal stay correct when a filter is active

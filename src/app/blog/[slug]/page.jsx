@@ -337,7 +337,7 @@ export default function BlogDetailPage({ params }) {
         >
           <div className="relative mx-auto max-w-[840px]">
             <Link
-              href="/blog"
+              href="/blogs"
               className="inline-flex items-center gap-2 text-xs font-bold text-[#5F7175] hover:text-[#0E8B95]"
             >
               <svg

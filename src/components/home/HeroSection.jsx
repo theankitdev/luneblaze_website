@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 export default function HeroSection() {
@@ -27,10 +26,7 @@ export default function HeroSection() {
       />
 
       {/* Decorative layers */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
           className="absolute inset-0"
           style={{
@@ -131,14 +127,10 @@ export default function HeroSection() {
               text-[clamp(36px,5.2vw,68px)]
             "
           >
-            Drive institutional{" "}
-            <span className="text-[#17AEB9]">quality.</span>
-
+            Drive institutional <span className="text-[#17AEB9]">quality.</span>
             <br className="hidden sm:block" />
-
             <span className="block mt-1 sm:mt-0">
-              Inspire{" "}
-              <span className="text-[#17AEB9]">excellence.</span>
+              Inspire <span className="text-[#17AEB9]">excellence.</span>
             </span>
           </h1>
 
@@ -147,44 +139,46 @@ export default function HeroSection() {
             Build your institution’s Quality Muscle with an AI-powered,
             end-to-end Education Quality Ecosystem. Bring together an
             intelligent platform, empowered quality teams, hands-on
-            implementation and continuous performance monitoring to build
-            strong Quality Systems, drive Continuous Excellence and
-            strengthen Governance.
+            implementation and continuous performance monitoring to build strong
+            Quality Systems, drive Continuous Excellence and strengthen
+            Governance.
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-6 sm:mt-8 flex flex-col xs:flex-row flex-wrap gap-3">
+          {/* CTA Buttons */}
+          <div className="mt-6 sm:mt-8 flex flex-row flex-wrap gap-3">
             <Link
               href="/book-a-demo"
               className="
-                inline-flex items-center justify-center gap-[10px]
-                rounded-[10px]
-                bg-[#17AEB9]
-                px-5 sm:px-[26px]
-                py-3.5 sm:py-4
-                text-[14px] sm:text-[15px] lg:text-[16px]
-                font-bold text-white
-                shadow-[0_10px_24px_-14px_rgba(23,174,185,.9)]
-                transition-colors hover:bg-[#0E8B95]
-              "
+      inline-flex items-center justify-center gap-[10px]
+      rounded-[10px]
+      bg-[#17AEB9]
+      px-4 sm:px-[26px]
+      py-3.5 sm:py-4
+      text-[12px] sm:text-[15px] lg:text-[16px]
+      font-bold text-white
+      shadow-[0_10px_24px_-14px_rgba(23,174,185,.9)]
+      transition-colors hover:bg-[#0E8B95]
+      whitespace-nowrap
+    "
             >
               Book a Demo <span>↗</span>
             </Link>
 
             <Link
               href="#ecosystem"
-              className="
-                inline-flex items-center justify-center
-                rounded-[10px]
-                border border-[#C9D9DC]
-                bg-white
-                px-5 sm:px-[22px] lg:px-[26px]
-                py-3.5 sm:py-4
-                text-center
-                text-[14px] sm:text-[15px] lg:text-[16px]
-                font-bold text-[#152A2E]
-                transition-colors hover:border-[#17AEB9]
-              "
+              className="inline-flex items-center justify-center
+                         rounded-[10px]
+                         border border-[#C9D9DC]
+                       bg-white
+                         px-3 sm:px-[22px] lg:px-[26px]
+                         py-3.5 sm:py-4
+                         text-center
+                         text-[11px] sm:text-[15px] lg:text-[16px]
+                        font-bold text-[#152A2E]
+                         transition-colors hover:border-[#17AEB9]
+                          whitespace-nowrap
+                        "
             >
               Explore Our Quality Ecosystem
             </Link>

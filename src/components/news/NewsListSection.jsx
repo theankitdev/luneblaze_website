@@ -46,6 +46,7 @@ export default function NewsListSection({
 
   return (
     <section
+      className="news-list-section"
       style={{
         position: "relative",
         padding: "clamp(38px,4.4vw,64px) clamp(20px,4vw,52px)",
@@ -53,6 +54,56 @@ export default function NewsListSection({
         overflow: "hidden",
       }}
     >
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .news-list-section {
+            padding: 36px 20px !important;
+          }
+
+          .news-list-content {
+            width: 100%;
+          }
+        }
+
+        @media (max-width: 520px) {
+          .news-list-section {
+            padding: 28px 14px !important;
+          }
+
+          .news-list-content {
+            min-width: 0;
+          }
+
+          .news-empty-state {
+            padding: 34px 14px !important;
+          }
+
+          .news-empty-state p {
+            font-size: 12.5px !important;
+          }
+
+          .news-list-footer {
+            margin-top: 24px !important;
+          }
+
+          .news-list-footer button {
+            max-width: 100%;
+            padding: 12px 22px !important;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .news-list-section {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+          }
+
+          .news-empty-state {
+            padding: 28px 12px !important;
+          }
+        }
+      `}</style>
+
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
         <div
           style={{
@@ -67,7 +118,7 @@ export default function NewsListSection({
         />
       </div>
 
-      <div style={{ position: "relative", maxWidth: 1320, margin: "0 auto" }}>
+      <div className="news-list-content" style={{ position: "relative", maxWidth: 1320, margin: "0 auto" }}>
         <BlogFilters
           filters={filters}
           resultLabel={resultLabel}
@@ -82,6 +133,7 @@ export default function NewsListSection({
 
         {isEmpty && (
           <div
+            className="news-empty-state"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -147,6 +199,7 @@ export default function NewsListSection({
 
         {!isEmpty && (
           <div
+            className="news-list-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "minmax(0,1fr)",
@@ -160,7 +213,7 @@ export default function NewsListSection({
         )}
 
         {!isEmpty && (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 13, marginTop: "clamp(26px,3vw,38px)" }}>
+          <div className="news-list-footer" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 13, marginTop: "clamp(26px,3vw,38px)" }}>
             {moreLeft && (
               <button
                 onClick={() => setLimit((l) => l + PAGE_SIZE)}

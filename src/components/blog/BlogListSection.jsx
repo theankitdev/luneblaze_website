@@ -186,311 +186,417 @@ export default function BlogListSection() {
   };
 
   return (
-    <section
-      style={{
-        position: "relative",
-        padding: "clamp(38px,4.4vw,64px) clamp(20px,4vw,52px)",
-        background: "#F9FCFD",
-        overflow: "hidden",
-      }}
-    >
-      {/* Background grid */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          overflow: "hidden",
-        }}
-      >
+    <>
+      <style jsx>{`
+        .blog-list-section {
+          position: relative;
+          padding: clamp(38px, 4.4vw, 64px)
+            clamp(16px, 4vw, 52px);
+          background: #f9fcfd;
+          overflow: hidden;
+        }
+
+        .blog-list-container {
+          position: relative;
+          width: 100%;
+          max-width: 1320px;
+          margin: 0 auto;
+        }
+
+        .blog-cards-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: clamp(11px, 1.3vw, 16px);
+          width: 100%;
+        }
+
+        .blog-view-more {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 13px;
+          margin-top: clamp(26px, 3vw, 38px);
+          text-align: center;
+        }
+
+        .blog-empty-state {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 14px;
+          padding: clamp(38px, 5vw, 64px) 20px;
+          background: #fff;
+          border: 1px dashed #dceaec;
+          border-radius: 10px;
+          text-align: center;
+        }
+
+        .blog-action-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          max-width: 100%;
+          font-family: inherit;
+          cursor: pointer;
+          transition:
+            transform 0.28s cubic-bezier(0.22, 0.8, 0.2, 1),
+            box-shadow 0.28s ease;
+        }
+
+        .blog-retry-button {
+          display: block;
+          margin: 15px auto 0;
+          padding: 10px 20px;
+          background: #17aeb9;
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-family: inherit;
+        }
+
+        .blog-clear-button {
+          padding: 12px 20px;
+          background: #17aeb9;
+          color: #fff;
+          border: none;
+          border-radius: 10px;
+          font-size: 13.5px;
+          font-weight: 700;
+        }
+
+        .blog-view-button {
+          padding: 14px 27px;
+          background: #17aeb9;
+          color: #fff;
+          border: none;
+          border-radius: 10px;
+          font-size: 14.5px;
+          font-weight: 700;
+          box-shadow: 0 12px 28px -10px rgba(23, 174, 185, 0.85);
+        }
+
+        @keyframes lbGridPan {
+          from {
+            transform: translateY(0);
+          }
+          to {
+            transform: translateY(28px);
+          }
+        }
+
+        /* Laptop */
+        @media (max-width: 1100px) {
+          .blog-cards-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+          }
+
+          .blog-list-section {
+            padding-left: 28px;
+            padding-right: 28px;
+          }
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+          .blog-list-section {
+            padding: 38px 22px;
+          }
+
+          .blog-cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+          }
+
+          .blog-view-more {
+            margin-top: 28px;
+          }
+        }
+
+        /* Mobile */
+        @media (max-width: 520px) {
+          .blog-list-section {
+            padding: 32px 15px;
+          }
+
+          .blog-list-container {
+            width: 100%;
+          }
+
+          .blog-cards-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+          }
+
+          .blog-empty-state {
+            padding: 35px 16px;
+          }
+
+          .blog-view-more {
+            margin-top: 25px;
+            gap: 12px;
+          }
+
+          .blog-view-button {
+            width: 100%;
+            max-width: 280px;
+            padding: 13px 20px;
+            font-size: 14px;
+          }
+
+          .blog-clear-button {
+            width: 100%;
+            max-width: 220px;
+          }
+        }
+
+        /* Small mobile */
+        @media (max-width: 360px) {
+          .blog-list-section {
+            padding-left: 12px;
+            padding-right: 12px;
+          }
+
+          .blog-cards-grid {
+            gap: 15px;
+          }
+        }
+
+        /* Avoid hover movement on touch devices */
+        @media (hover: hover) and (pointer: fine) {
+          .blog-action-button:hover {
+            transform: translateY(-3px);
+          }
+
+          .blog-view-button:hover {
+            box-shadow: 0 20px 40px -14px rgba(23, 174, 185, 0.95);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .blog-action-button {
+            transition: none;
+          }
+        }
+      `}</style>
+
+      <section className="blog-list-section">
+        {/* Background grid */}
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
             inset: 0,
-            opacity: 0.36,
-            backgroundImage:
-              "radial-gradient(circle,rgba(23,174,185,.18) 1.1px,transparent 1.1px)",
-            backgroundSize: "28px 28px",
-            animation: "lbGridPan 40s linear infinite",
+            pointerEvents: "none",
+            overflow: "hidden",
           }}
-        />
-      </div>
-
-      <div
-        style={{
-          position: "relative",
-          maxWidth: 1320,
-          margin: "0 auto",
-        }}
-      >
-        {/* Loading state */}
-        {loading && (
+        >
           <div
             style={{
-              padding: "60px 20px",
-              textAlign: "center",
-              color: "#5F7175",
-              fontSize: 14,
+              position: "absolute",
+              inset: 0,
+              opacity: 0.36,
+              backgroundImage:
+                "radial-gradient(circle,rgba(23,174,185,.18) 1.1px,transparent 1.1px)",
+              backgroundSize: "28px 28px",
+              animation: "lbGridPan 40s linear infinite",
             }}
-          >
-            Loading blogs...
-          </div>
-        )}
+          />
+        </div>
 
-        {/* Error state */}
-        {!loading && error && (
-          <div
-            style={{
-              padding: "40px 20px",
-              textAlign: "center",
-              color: "#D14343",
-              fontSize: 14,
-            }}
-          >
-            {error}
-
-            <button
-              onClick={() => window.location.reload()}
+        <div className="blog-list-container">
+          {/* Loading state */}
+          {loading && (
+            <div
               style={{
-                display: "block",
-                margin: "15px auto 0",
-                padding: "10px 20px",
-                background: "#17AEB9",
-                color: "#fff",
-                border: "none",
-                borderRadius: 8,
-                cursor: "pointer",
+                padding: "60px 20px",
+                textAlign: "center",
+                color: "#5F7175",
+                fontSize: 14,
               }}
             >
-              Retry
-            </button>
-          </div>
-        )}
+              Loading blogs...
+            </div>
+          )}
 
-        {!loading && !error && (
-          <>
-            {/* Category filters */}
-            <BlogFilters
-              filters={filters}
-              resultLabel={resultLabel}
-              filtered={filter !== "all"}
-              onClear={clearFilter}
-            />
+          {/* Error state */}
+          {!loading && error && (
+            <div
+              style={{
+                padding: "40px 20px",
+                textAlign: "center",
+                color: "#D14343",
+                fontSize: 14,
+              }}
+            >
+              {error}
 
-            {/* Featured blog */}
-            {hasFeatured && items.length > 0 && (
-              <FeaturedBlogCard
-    image={items[0].coverImage || items[0].img}
-    title={items[0].title}
-    description={items[0].desc}
-    href={`/blog/${items[0].slug}`}
-  />
-            )}
-
-            {/* Empty state */}
-            {isEmpty && (
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 14,
-                  padding: "clamp(38px,5vw,64px) 20px",
-                  background: "#fff",
-                  border: "1px dashed #DCEAEC",
-                  borderRadius: 10,
-                  textAlign: "center",
-                }}
+              <button
+                onClick={() => window.location.reload()}
+                className="blog-retry-button"
               >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: 52,
-                    height: 52,
-                    borderRadius: 10,
-                    background: "#F2F9FA",
-                    color: "#0E8B95",
-                  }}
-                >
-                  <svg
-                    width="25"
-                    height="25"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M16.5 16.5L21 21" />
-                  </svg>
-                </span>
+                Retry
+              </button>
+            </div>
+          )}
 
-                <div>
-                  <div
-                    style={{
-                      fontSize: 16,
-                      fontWeight: 800,
-                      letterSpacing: "-.018em",
-                      color: "#152A2E",
-                    }}
-                  >
-                    Nothing here yet
-                  </div>
+          {!loading && !error && (
+            <>
+              {/* Category filters */}
+              <BlogFilters
+                filters={filters}
+                resultLabel={resultLabel}
+                filtered={filter !== "all"}
+                onClear={clearFilter}
+              />
 
-                  <p
-                    style={{
-                      margin: "7px 0 0",
-                      fontSize: 13,
-                      lineHeight: 1.6,
-                      color: "#5F7175",
-                      maxWidth: "38ch",
-                    }}
-                  >
-                    We are still publishing in this category. Clear the filter
-                    to see everything available.
-                  </p>
-                </div>
+              {/* Featured blog */}
+              {hasFeatured && items.length > 0 && (
+                <FeaturedBlogCard
+                  image={items[0].coverImage || items[0].img}
+                  title={items[0].title}
+                  description={items[0].desc}
+                  href={`/blog/${items[0].slug}`}
+                />
+              )}
 
-                <button
-                  onClick={clearFilter}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    background: "#17AEB9",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: 10,
-                    padding: "12px 20px",
-                    fontFamily: "inherit",
-                    fontSize: 13.5,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                    transition:
-                      "transform .28s cubic-bezier(.22,.8,.2,1)",
-                  }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.transform = "translateY(-2px)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.transform = "none")
-                  }
-                >
-                  Show everything
-                </button>
-              </div>
-            )}
-
-            {/* Blog cards */}
-            {!isEmpty && (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(4,minmax(0,1fr))",
-                  gap: "clamp(11px,1.3vw,16px)",
-                }}
-              >
-                {shown.map((item) => (
-                  <BlogCard key={item.id} item={item} host={host} />
-                ))}
-              </div>
-            )}
-
-            {/* View More */}
-            {!isEmpty && (
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 13,
-                  marginTop: "clamp(26px,3vw,38px)",
-                }}
-              >
-                {moreLeft && (
-                  <button
-                    onClick={() =>
-                      setLimit((current) => current + PAGE_SIZE)
-                    }
+              {/* Empty state */}
+              {isEmpty && (
+                <div className="blog-empty-state">
+                  <span
+                    aria-hidden="true"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: 9,
-                      background: "#17AEB9",
-                      color: "#fff",
-                      border: "none",
+                      justifyContent: "center",
+                      width: 52,
+                      height: 52,
                       borderRadius: 10,
-                      padding: "14px 27px",
-                      fontSize: 14.5,
-                      fontWeight: 700,
-                      cursor: "pointer",
-                      boxShadow:
-                        "0 12px 28px -10px rgba(23,174,185,.85)",
-                      transition:
-                        "transform .28s cubic-bezier(.22,.8,.2,1),box-shadow .28s ease",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = "translateY(-3px)";
-                      e.currentTarget.style.boxShadow =
-                        "0 20px 40px -14px rgba(23,174,185,.95)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = "none";
-                      e.currentTarget.style.boxShadow =
-                        "0 12px 28px -10px rgba(23,174,185,.85)";
+                      background: "#F2F9FA",
+                      color: "#0E8B95",
                     }}
                   >
-                    View More
-
                     <svg
-                      width="16"
-                      height="16"
+                      width="25"
+                      height="25"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2"
+                      strokeWidth="1.7"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
-                      <path d="M12 5v14" />
-                      <path d="M6 13l6 6 6-6" />
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M16.5 16.5L21 21" />
                     </svg>
-                  </button>
-                )}
+                  </span>
 
-                {allShown && (
+                  <div>
+                    <div
+                      style={{
+                        fontSize: 16,
+                        fontWeight: 800,
+                        letterSpacing: "-.018em",
+                        color: "#152A2E",
+                      }}
+                    >
+                      Nothing here yet
+                    </div>
+
+                    <p
+                      style={{
+                        margin: "7px 0 0",
+                        fontSize: 13,
+                        lineHeight: 1.6,
+                        color: "#5F7175",
+                        maxWidth: "38ch",
+                      }}
+                    >
+                      We are still publishing in this category. Clear the
+                      filter to see everything available.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={clearFilter}
+                    className="blog-action-button blog-clear-button"
+                  >
+                    Show everything
+                  </button>
+                </div>
+              )}
+
+              {/* Blog cards */}
+              {!isEmpty && (
+                <div className="blog-cards-grid">
+                  {shown.map((item) => (
+                    <BlogCard
+                      key={item.id}
+                      item={item}
+                      host={host}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {/* View More */}
+              {!isEmpty && (
+                <div className="blog-view-more">
+                  {moreLeft && (
+                    <button
+                      onClick={() =>
+                        setLimit((current) => current + PAGE_SIZE)
+                      }
+                      className="blog-action-button blog-view-button"
+                    >
+                      View More
+
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 5v14" />
+                        <path d="M6 13l6 6 6-6" />
+                      </svg>
+                    </button>
+                  )}
+
+                  {allShown && (
+                    <span
+                      style={{
+                        fontSize: 12.5,
+                        fontWeight: 600,
+                        color: "#66787C",
+                      }}
+                    >
+                      That is everything published so far — more sessions are
+                      on the way.
+                    </span>
+                  )}
+
                   <span
                     style={{
-                      fontSize: 12.5,
+                      fontSize: 12,
                       fontWeight: 600,
                       color: "#66787C",
                     }}
                   >
-                    That is everything published so far — more sessions are
-                    on the way.
+                    Showing {shown.length} of {matching.length}
                   </span>
-                )}
-
-                <span
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 600,
-                    color: "#66787C",
-                  }}
-                >
-                  Showing {shown.length} of {matching.length}
-                </span>
-              </div>
-            )}
-          </>
-        )}
-      </div>
-    </section>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    </>
   );
 }

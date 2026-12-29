@@ -338,7 +338,7 @@ function TeamSection() {
             style={{
               position: "relative", width: "min(920px,100%)",
               maxHeight: "calc(100vh - 40px)", overflow: "auto",
-              transform: "translateY(38px)",
+              transform: "translateY(18px)",
               background: "#fff", border: "1px solid #DCEAEC",
               borderRadius: 20, boxShadow: "0 40px 80px -30px rgba(11,32,35,.6)",
             }}

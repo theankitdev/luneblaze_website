@@ -72,16 +72,16 @@ export default function HeroSection() {
       {/* Main hero content */}
       <div
         className="
-          relative mx-auto grid max-w-[1440px] items-center
-          grid-cols-1
+          relative mx-auto grid max-w-[1440px]
+          grid-cols-1 items-center lg:items-start
           gap-5 sm:gap-7 md:gap-9 lg:grid-cols-2 lg:gap-10 xl:gap-14
           px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12
-          pt-5 sm:pt-7 md:pt-9 lg:pt-12
+          pt-3 sm:pt-4 md:pt-5 lg:pt-8
           pb-10 sm:pb-12 md:pb-14 lg:pb-16
         "
       >
         {/* RIGHT VIDEO — First on mobile */}
-        <div className="relative order-1 flex w-full items-center justify-center lg:order-2">
+        <div className="relative order-1 flex w-full items-start justify-center lg:order-2">
           <div className="w-full max-w-[650px] lg:max-w-none">
             <video
               src="/assets/Luneblaze-Ecosystem-loop.mp4"
@@ -104,7 +104,7 @@ export default function HeroSection() {
         </div>
 
         {/* LEFT CONTENT — Below video on mobile */}
-        <div className="order-2 min-w-0 lg:order-1">
+        <div className="order-2 min-w-0 lg:order-1 lg:pt-4">
           {/* Badge */}
           <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#BEE2E6] bg-[rgba(223,241,243,.9)] px-3 py-[6px] text-[9px] sm:text-[10px] md:text-[10.5px] font-extrabold uppercase tracking-[.12em] sm:tracking-[.16em] text-[#0E7A83]">
             <span
@@ -145,40 +145,40 @@ export default function HeroSection() {
           </p>
 
           {/* CTA Buttons */}
-          {/* CTA Buttons */}
           <div className="mt-6 sm:mt-8 flex flex-row flex-wrap gap-3">
             <Link
               href="/book-a-demo"
               className="
-      inline-flex items-center justify-center gap-[10px]
-      rounded-[10px]
-      bg-[#17AEB9]
-      px-4 sm:px-[26px]
-      py-3.5 sm:py-4
-      text-[12px] sm:text-[15px] lg:text-[16px]
-      font-bold text-white
-      shadow-[0_10px_24px_-14px_rgba(23,174,185,.9)]
-      transition-colors hover:bg-[#0E8B95]
-      whitespace-nowrap
-    "
+                inline-flex items-center justify-center gap-[10px]
+                rounded-[10px]
+                bg-[#17AEB9]
+                px-4 sm:px-[26px]
+                py-3.5 sm:py-4
+                text-[12px] sm:text-[15px] lg:text-[16px]
+                font-bold text-white
+                shadow-[0_10px_24px_-14px_rgba(23,174,185,.9)]
+                transition-colors hover:bg-[#0E8B95]
+                whitespace-nowrap
+              "
             >
               Book a Demo <span>↗</span>
             </Link>
 
             <Link
               href="#ecosystem"
-              className="inline-flex items-center justify-center
-                         rounded-[10px]
-                         border border-[#C9D9DC]
-                       bg-white
-                         px-3 sm:px-[22px] lg:px-[26px]
-                         py-3.5 sm:py-4
-                         text-center
-                         text-[11px] sm:text-[15px] lg:text-[16px]
-                        font-bold text-[#152A2E]
-                         transition-colors hover:border-[#17AEB9]
-                          whitespace-nowrap
-                        "
+              className="
+                inline-flex items-center justify-center
+                rounded-[10px]
+                border border-[#C9D9DC]
+                bg-white
+                px-3 sm:px-[22px] lg:px-[26px]
+                py-3.5 sm:py-4
+                text-center
+                text-[11px] sm:text-[15px] lg:text-[16px]
+                font-bold text-[#152A2E]
+                transition-colors hover:border-[#17AEB9]
+                whitespace-nowrap
+              "
             >
               Explore Our Quality Ecosystem
             </Link>

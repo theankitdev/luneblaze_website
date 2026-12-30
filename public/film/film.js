@@ -5936,7 +5936,7 @@ window.LB = {
       size: 40,
       weight: 800,
       color: INK
-    }, "in Schools")));
+    }, "in Educational Institutions")));
   }
   /* 8a — Group intro: many schools, many problems → one connected network */
   const GSCH = [['Different standards', SUN], ['No group-wide view', CORAL], ['Scattered evidence', PEACH], ['Uneven readiness', LILAC], ['Reports on email & Excel', SAGE], ['Leadership blind spots', MINT]];

@@ -128,7 +128,11 @@ export default function TestimonialsSection() {
   }, [testimonials, active]);
 
   const current = testimonials[active] || null;
-  const pageStart = Math.floor(active / 6) * 6;
+  // Never start so late that fewer than six cards are shown.
+  const pageStart = Math.max(
+    0,
+    Math.min(Math.floor(active / 6) * 6, testimonials.length - 6)
+  );
   const visibleTestimonials = testimonials.slice(pageStart, pageStart + 6);
   const count = `${String(active + 1).padStart(2, "0")} / ${String(testimonials.length).padStart(2, "0")}`;
 
@@ -178,141 +182,140 @@ export default function TestimonialsSection() {
         </div>
 
         {/* grid */}
-        <div
-          className="mt-[clamp(22px,3vw,34px)] grid items-stretch gap-[clamp(16px,2vw,24px)]"
-          style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,420px),1fr))" }}
-        >
+        <div className="mt-[clamp(22px,3vw,34px)] grid grid-cols-1 items-stretch gap-[clamp(16px,2vw,24px)] lg:grid-cols-2">
           {current ? (
             <>
-          {/* main quote card */}
-          <blockquote
-            className="relative flex min-h-full flex-col justify-between gap-7 overflow-hidden p-[clamp(30px,4vw,56px)] text-white"
-            style={{ margin: 0, background: "linear-gradient(155deg,#17AEB9,#0E8B95)" }}
-          >
-            {/* orbit decoration */}
-            <div
-              aria-hidden="true"
-              className="absolute"
-              style={{
-                right: "-60px",
-                top: "-60px",
-                width: "260px",
-                height: "260px",
-                borderRadius: "50%",
-                border: "1px solid rgba(255,255,255,.25)",
-                animation: "lbSpin 90s linear infinite",
-              }}
-            >
-              <div className="absolute rounded-full" style={{ inset: "22%", border: "1px dashed rgba(255,255,255,.22)" }} />
-            </div>
-
-            {/* quote mark + count */}
-            <div className="relative flex items-center justify-between">
-              <span
-                className="block text-[96px] leading-[.6] text-white/55"
-                style={{ fontFamily: "Georgia,serif", height: "44px" }}
-              >
-                “
-              </span>
-              <span className="text-[13px] font-extrabold tracking-[.08em] text-white">{count}</span>
-            </div>
-
-            {/* quote text */}
-            <p
-              className="relative m-0 text-pretty font-semibold text-white"
-              style={{
-                fontSize: "clamp(19px,2vw,25px)",
-                lineHeight: 1.55,
-                minHeight: "7.5em",
-              }}
-            >
-              {current.quote}
-            </p>
-
-            {/* cite */}
-            <cite
-              className="relative flex items-center gap-[14px] border-t border-white/30 pt-5 not-italic"
-            >
-              <span
-                role="img"
-                aria-label={current.name}
-                className="h-[52px] w-[52px] shrink-0 rounded-full border-2 border-white bg-white bg-cover bg-center"
-                style={{ backgroundImage: `url('${current.img}')` }}
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block text-[17px] font-extrabold text-white">{current.name}</span>
-                <span className="mt-[3px] block text-[14px] text-white">{current.role}</span>
-              </span>
-              <span className="flex gap-2">
-                <button
-                  onClick={prev}
-                  aria-label="Previous"
-                  disabled={loading || active === 0}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-transparent text-[16px] text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+              {/* main quote card: on desktop its height follows the thumbnail grid */}
+              <div className="relative lg:min-h-[520px]">
+                <blockquote
+                  className="relative flex flex-col gap-5 overflow-hidden p-[clamp(24px,3vw,40px)] text-white lg:absolute lg:inset-0"
+                  style={{ margin: 0, background: "linear-gradient(155deg,#17AEB9,#0E8B95)" }}
                 >
-                  ←
-                </button>
-                <button
-                  onClick={next}
-                  aria-label="Next"
-                  disabled={loading || active >= testimonials.length - 1}
-                  className="grid h-10 w-10 place-items-center rounded-full border-0 bg-white text-[16px] text-[#0E8B95] transition-colors hover:bg-[#EDF7F8] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  →
-                </button>
-              </span>
-            </cite>
-          </blockquote>
-
-          {/* thumbnail grid */}
-          <div
-            className="grid content-stretch gap-3"
-            style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))" }}
-          >
-            {visibleTestimonials.map((t, i) => {
-              const actualIndex = pageStart + i;
-              const selected = actualIndex === active;
-              return (
-                <button
-                  key={t.id || t.name}
-                  onClick={() => pick(actualIndex)}
-                  className="flex flex-col gap-[10px] p-4 text-left transition-colors"
-                  style={{
-                    background: selected ? "#EDF7F8" : "#fff",
-                    border: `1px solid ${selected ? "#17AEB9" : "#C9D9DC"}`,
-                    boxShadow: selected ? "inset 3px 0 0 #17AEB9" : "none",
-                    color: "#152A2E",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="h-10 w-10 shrink-0 rounded-full border border-[#B7E2E5] bg-[#EDF7F8] bg-cover bg-center"
-                      style={{ backgroundImage: `url('${t.img}')` }}
-                    />
-                    <span className="min-w-0">
-                      <span className="block text-[15px] font-extrabold">{t.name}</span>
-                      <span className="mt-[2px] block text-[12.5px] leading-[1.4] text-[#6A7C80]">
-                        {t.role}
-                      </span>
-                    </span>
-                  </span>
-                  <span
-                    className="text-[13.5px] leading-[1.6] text-[#4C6165]"
+                  {/* orbit decoration */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute"
                     style={{
-                      display: "-webkit-box",
-                      WebkitLineClamp: 3,
-                      WebkitBoxOrient: "vertical",
-                      overflow: "hidden",
+                      right: "-60px",
+                      top: "-60px",
+                      width: "260px",
+                      height: "260px",
+                      borderRadius: "50%",
+                      border: "1px solid rgba(255,255,255,.25)",
+                      animation: "lbSpin 90s linear infinite",
                     }}
                   >
-                    {t.quote}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    <div className="absolute rounded-full" style={{ inset: "22%", border: "1px dashed rgba(255,255,255,.22)" }} />
+                  </div>
+
+                  {/* quote mark + count */}
+                  <div className="relative flex items-center justify-between">
+                    <span
+                      className="block text-[96px] leading-[.6] text-white/55"
+                      style={{ fontFamily: "Georgia,serif", height: "44px" }}
+                    >
+                      “
+                    </span>
+                    <span className="text-[13px] font-extrabold tracking-[.08em] text-white">{count}</span>
+                  </div>
+
+                  {/* quote text: scrolls if it is longer than the card */}
+                  <div
+                    key={current.id}
+                    tabIndex={0}
+                    className="relative flex min-h-0 flex-1 flex-col overflow-y-auto pr-2"
+                  >
+                    <p
+                      className="my-auto shrink-0 text-pretty font-semibold text-white"
+                      style={{ fontSize: "clamp(17px,1.6vw,22px)", lineHeight: 1.55 }}
+                    >
+                      {current.quote}
+                    </p>
+                  </div>
+
+                  {/* cite */}
+                  <cite className="relative flex items-center gap-[14px] border-t border-white/30 pt-5 not-italic">
+                    <span
+                      role="img"
+                      aria-label={current.name}
+                      className="h-[52px] w-[52px] shrink-0 rounded-full border-2 border-white bg-white bg-cover bg-center"
+                      style={{ backgroundImage: `url('${current.img}')` }}
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[17px] font-extrabold text-white">{current.name}</span>
+                      <span className="mt-[3px] block text-[14px] text-white">{current.role}</span>
+                    </span>
+                    <span className="flex gap-2">
+                      <button
+                        onClick={prev}
+                        aria-label="Previous"
+                        disabled={loading || active === 0}
+                        className="grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-transparent text-[16px] text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        ←
+                      </button>
+                      <button
+                        onClick={next}
+                        aria-label="Next"
+                        disabled={loading || active >= testimonials.length - 1}
+                        className="grid h-10 w-10 place-items-center rounded-full border-0 bg-white text-[16px] text-[#0E8B95] transition-colors hover:bg-[#EDF7F8] disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        →
+                      </button>
+                    </span>
+                  </cite>
+                </blockquote>
+              </div>
+
+              {/* thumbnail grid */}
+              <div
+                className="grid content-start gap-3"
+                style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))" }}
+              >
+                {visibleTestimonials.map((t, i) => {
+                  const actualIndex = pageStart + i;
+                  const selected = actualIndex === active;
+                  return (
+                    <button
+                      key={t.id || t.name}
+                      onClick={() => pick(actualIndex)}
+                      className="flex flex-col gap-[10px] p-4 text-left transition-colors"
+                      style={{
+                        background: selected ? "#EDF7F8" : "#fff",
+                        border: `1px solid ${selected ? "#17AEB9" : "#C9D9DC"}`,
+                        boxShadow: selected ? "inset 3px 0 0 #17AEB9" : "none",
+                        color: "#152A2E",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="h-10 w-10 shrink-0 rounded-full border border-[#B7E2E5] bg-[#EDF7F8] bg-cover bg-center"
+                          style={{ backgroundImage: `url('${t.img}')` }}
+                        />
+                        <span className="min-w-0">
+                          <span className="block text-[15px] font-extrabold">{t.name}</span>
+                          <span className="mt-[2px] block text-[12.5px] leading-[1.4] text-[#6A7C80]">
+                            {t.role}
+                          </span>
+                        </span>
+                      </span>
+                      <span
+                        className="text-[13.5px] leading-[1.6] text-[#4C6165]"
+                        style={{
+                          display: "-webkit-box",
+                          WebkitLineClamp: 3,
+                          WebkitBoxOrient: "vertical",
+                          overflow: "hidden",
+                        }}
+                      >
+                        {t.quote}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </>
           ) : (
             <div className="col-span-full py-12 text-center text-[#6A7C80]">

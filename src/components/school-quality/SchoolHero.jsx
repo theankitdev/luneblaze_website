@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 export default function SchoolHero() {
@@ -10,7 +11,7 @@ export default function SchoolHero() {
         borderBottom: "1px solid #D6E3E5",
       }}
     >
-      {/* ---------- background layers ---------- */}
+      {/* Background layers */}
       <div
         className="lf-herobg"
         aria-hidden="true"
@@ -29,6 +30,7 @@ export default function SchoolHero() {
             opacity: 0.28,
           }}
         />
+
         <div
           style={{
             position: "absolute",
@@ -37,6 +39,7 @@ export default function SchoolHero() {
               "linear-gradient(90deg,#fff 0,#fff 38%,rgba(255,255,255,.72) 62%,rgba(255,255,255,.35))",
           }}
         />
+
         <div
           style={{
             position: "absolute",
@@ -48,6 +51,7 @@ export default function SchoolHero() {
             animation: "lbGridPan 44s linear infinite",
           }}
         />
+
         <div
           style={{
             position: "absolute",
@@ -66,6 +70,7 @@ export default function SchoolHero() {
               borderRadius: "50%",
             }}
           />
+
           <div
             style={{
               position: "absolute",
@@ -74,6 +79,7 @@ export default function SchoolHero() {
               borderRadius: "50%",
             }}
           />
+
           <div
             style={{
               position: "absolute",
@@ -85,21 +91,23 @@ export default function SchoolHero() {
         </div>
       </div>
 
-      {/* ---------- content (single column, H1 full width) ---------- */}
+      {/* Responsive content */}
       <div
         className="lf-herowrap"
         style={{
           position: "relative",
+          width: "100%",
           maxWidth: "1280px",
           margin: "0 auto",
-          padding: "clamp(52px,7vw,104px) clamp(16px,3vw,32px)",
+          boxSizing: "border-box",
+          padding: "clamp(24px,4vw,56px) clamp(16px,3vw,32px)",
           display: "grid",
           gridTemplateColumns: "minmax(0,1fr)",
-          gap: "clamp(36px,5vw,72px)",
           alignItems: "center",
         }}
       >
         <div>
+          {/* Label */}
           <span
             style={{
               display: "inline-flex",
@@ -132,27 +140,31 @@ export default function SchoolHero() {
             For schools
           </span>
 
+          {/* Heading */}
           <h1
             style={{
-              margin: "20px 0 0",
+              margin: "16px 0 0",
               fontWeight: 800,
-              fontSize: "clamp(36px,5vw,64px)",
-              lineHeight: 1.05,
+              fontSize: "clamp(32px,5vw,64px)",
+              lineHeight: 1.08,
               letterSpacing: "-.035em",
               color: "#152A2E",
               textWrap: "balance",
             }}
           >
             Build quality into{" "}
-            <span style={{ color: "#17AEB9" }}>every school day.</span>
+            <span style={{ color: "#17AEB9" }}>
+              every school day.
+            </span>
           </h1>
 
+          {/* Description */}
           <p
             style={{
-              margin: "22px 0 0",
+              margin: "16px 0 0",
               maxWidth: "580px",
-              fontSize: "clamp(16px,1.35vw,18px)",
-              lineHeight: 1.7,
+              fontSize: "clamp(15px,1.35vw,18px)",
+              lineHeight: 1.65,
               color: "#4C6165",
               textWrap: "pretty",
             }}
@@ -162,12 +174,13 @@ export default function SchoolHero() {
             readiness.
           </p>
 
+          {/* CTA */}
           <div
             style={{
               display: "flex",
               flexWrap: "wrap",
               gap: "12px",
-              marginTop: "30px",
+              marginTop: "24px",
             }}
           >
             <Link
@@ -175,16 +188,18 @@ export default function SchoolHero() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
+                justifyContent: "center",
                 gap: "10px",
                 whiteSpace: "nowrap",
-                padding: "16px 26px",
+                padding: "14px 24px",
                 borderRadius: "10px",
                 fontWeight: 700,
-                fontSize: "16px",
+                fontSize: "clamp(14px,1.2vw,16px)",
                 background: "#17AEB9",
                 color: "#fff",
                 border: "1px solid #17AEB9",
                 boxShadow: "0 12px 28px -12px rgba(23,174,185,.85)",
+                textDecoration: "none",
               }}
             >
               Book a tailored demo ↗
